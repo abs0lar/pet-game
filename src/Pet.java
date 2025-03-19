@@ -62,7 +62,7 @@ public abstract class Pet {
         this.happiness = happiness;
     }
 
-    public void setState(PetState state) {
+    public void setState(Pet state) {
         this.state = state;
     }
 }
