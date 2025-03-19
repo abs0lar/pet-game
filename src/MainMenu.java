@@ -18,14 +18,14 @@ public class MainMenu extends JFrame
         super("Main Menu - PixelPal");
 
         //load the rectangle icon which will hold the main menu
-        ImageIcon rectangleIcon = new ImageIcon(getClass().getResource("src/images/balsamiqAssets/defaultRectangle.png"));
+        ImageIcon rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
         JLabel rectangleLabel = new JLabel(rectangleIcon);
 
         //default setup for the window
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         //set window size
-        this.setSize(1088, 766);  
+        this.setSize(1200, 900);  
         this.setLocationRelativeTo(null);
 
         //make a new panel
