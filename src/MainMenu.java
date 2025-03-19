@@ -55,7 +55,7 @@ public class MainMenu extends JFrame
         welcomeTextLabel.setBorder(new EmptyBorder(50, 0, 0, 0));
         bluePetLabel.setBorder(new EmptyBorder(50, 0, 0, 0));
         redPetLabel.setBorder(new EmptyBorder(50, 00, 0, 0));
-        pinkPetLabel.setBorder(new EmptyBorder(0, 0, 50, 850));
+        pinkPetLabel.setBorder(new EmptyBorder(0, 0, 50, 900));
 
         //make a seperate top panel for the text and 2 pet icons
         JPanel panelForTop = new JPanel();
