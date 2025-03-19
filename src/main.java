@@ -1,3 +1,5 @@
+import javax.swing.*;
+
 /**
  * @author Davit Najaryan
  * @date March 18, 2025
@@ -9,7 +11,8 @@ public class main {
     public static void main(String[] args)
     {
 
-        System.out.println("test");
+        //display main menu
+        SwingUtilities.invokeLater(() -> new MainMenu());
 
     }
 
