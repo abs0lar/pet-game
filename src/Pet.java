@@ -18,6 +18,9 @@ public abstract class Pet {
     private boolean isHungry = false;
     private boolean isAngry = false;
 
+    //PetState variable
+    PetState state;
+
     //basic constructor all pets will use
     public Pet(String name, int maxHealth, int maxSleep, int maxFullness, int maxHappiness) {
         this.name = name;
@@ -57,5 +60,9 @@ public abstract class Pet {
 
     public void setHappiness(int happiness) {
         this.happiness = happiness;
+    }
+
+    public void setState(PetState state) {
+        this.state = state;
     }
 }
