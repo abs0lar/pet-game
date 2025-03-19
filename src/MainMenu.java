@@ -22,6 +22,9 @@ public class MainMenu extends JFrame
         //load the images and convert to labels
         ImageIcon rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
         ImageIcon welcomeText = new ImageIcon(getClass().getResource("/images/balsamiqAssets/welcomeText.png"));
+        ImageIcon bluePet = new ImageIcon(getClass().getResource("/images/petIcons/mainMenuPetAssets/bluePet.png"));
+        ImageIcon redPet = new ImageIcon(getClass().getResource("/images/petIcons/mainMenuPetAssets/redPet.png"));
+        ImageIcon pinkPet = new ImageIcon(getClass().getResource("/images/petIcons/mainMenuPetAssets/pinkPet.png"));
 
         JLabel rectangleLabel = new JLabel(rectangleIcon);
         JLabel welcomeTextLabel = new JLabel(welcomeText);  
