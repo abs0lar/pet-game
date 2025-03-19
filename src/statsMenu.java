@@ -4,10 +4,10 @@ import java.util.HashMap;
 
 public class statsMenu {
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(statsMenu::statsMenuGUI);
-    }
-    private static void statsMenuGUI() {
+    // public static void main(String[] args) {
+    //     SwingUtilities.invokeLater(statsMenu::statsMenuGUI);
+    // }
+    public statsMenu() {
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1200, 800);
