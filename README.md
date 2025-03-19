@@ -35,3 +35,22 @@ DO NOT PUSH the MyGame.jar file
 These files are the executables - they are modified every time code is changed, and are therefore also subject to change so it is imperative that these files stay only on your local.
 
 Re-run each of the 4 commands every time you change something in the code and want to test it out.
+
+IF GETTING THE FOLLOWING ERROR WHEN PUSHING CODE:
+
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'ssh://gitlab.sci.uwo.ca:7999/courses/2025/01/COMPSCI2212/group52.git'
+
+Run these commands in the following orders:
+
+Command 1 
+
+git stash -a
+
+Command 2
+
+git pull --rebase origin main
+
+Command 3
+
+git push origin main
