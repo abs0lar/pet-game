@@ -19,7 +19,7 @@ public abstract class Pet {
     private boolean isAngry = false;
 
     //PetState variable
-    PetState state;
+    Pet state;
 
     //basic constructor all pets will use
     public Pet(String name, int maxHealth, int maxSleep, int maxFullness, int maxHappiness) {
