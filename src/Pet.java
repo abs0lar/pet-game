@@ -18,9 +18,6 @@ public abstract class Pet {
     private boolean isHungry = false;
     private boolean isAngry = false;
 
-    //PetState variable
-    Pet state;
-
     //basic constructor all pets will use
     public Pet(String name, int maxHealth, int maxSleep, int maxFullness, int maxHappiness) {
         this.name = name;
@@ -48,11 +45,18 @@ public abstract class Pet {
         return happiness;
     }
 
+    public int getFullness(){
+        return fullness;
+    }
+
+    public int getSleep(){
+        return sleep;
+    }
+
     //setter methods
     public void setName(String name) {
         this.name = name;
     }
-
 
     public void setHealth(int health) {
         this.health = health;
@@ -62,7 +66,19 @@ public abstract class Pet {
         this.happiness = happiness;
     }
 
-    public void setState(Pet state) {
-        this.state = state;
+    public void setFullness(int fullness) {
+        this.fullness = fullness;
+    }
+    
+    public void setSleep(int sleep) {
+        this.sleep = sleep;
+    }    
+
+    //method that will check stats and update state if needed 
+    public void updateState() {
+        isHungry = fullness < (maxFullness / 4);
+        isSleeping = sleep < (maxSleep / 4);
+        isAngry = happiness < (maxHappiness / 4);
+        isDead = health <= 0 || fullness == 0 || sleep == 0;
     }
 }
