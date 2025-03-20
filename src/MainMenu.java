@@ -68,8 +68,6 @@ public class MainMenu extends JFrame
         this.pcButton = new JButton(this.pcButtonIcon);
         this.exitButton = new JButton(this.exitButtonIcon);
 
-        setDefaultButtonOff(this.newGameButton);
-
         //default setup for the window
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(1200, 900);  
@@ -147,15 +145,6 @@ public class MainMenu extends JFrame
 
 
         this.setVisible(true);
-    }
-
-    //this method sets the default button assets off 
-    private void setDefaultButtonOff(JButton button)
-    {
-        button.setBorderPainted(false);
-        button.setContentAreaFilled(false);
-        button.setFocusPainted(false);
-        button.setOpaque(false);
     }
 
     private Component spacingForButtons()
