@@ -1,6 +1,5 @@
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-
 import java.awt.*;
 
 /**
@@ -33,7 +32,7 @@ public class MainMenu extends JFrame
     JButton loadGameButton;
     JButton tutorialButton;
     JButton pcButton;
-    JButton exitButton;
+    JButton exitGameButton;
     
     //constructor
     public MainMenu()
@@ -66,7 +65,7 @@ public class MainMenu extends JFrame
         this.loadGameButton = new JButton(this.loadGameButtonIcon);
         this.tutorialButton = new JButton(this.tutorialButtonIcon);
         this.pcButton = new JButton(this.pcButtonIcon);
-        this.exitButton = new JButton(this.exitButtonIcon);
+        this.exitGameButton = new JButton(this.exitButtonIcon);
 
         //default setup for the window
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -121,7 +120,7 @@ public class MainMenu extends JFrame
         loadGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         tutorialButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         pcButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        exitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        exitGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         //add the buttons to the panel
         centerdPanelForButtons.add(newGameButton);
@@ -132,7 +131,7 @@ public class MainMenu extends JFrame
         centerdPanelForButtons.add(spacingForButtons());
         centerdPanelForButtons.add(pcButton);
         centerdPanelForButtons.add(spacingForButtons());
-        centerdPanelForButtons.add(exitButton);
+        centerdPanelForButtons.add(exitGameButton);
 
 
         //add to the rectangle asset
@@ -145,6 +144,18 @@ public class MainMenu extends JFrame
 
 
         this.setVisible(true);
+
+
+        //exit button
+        exitGameButton.addActionListener(e -> {
+
+            //code here for saving the file or anything else before the game exits
+
+            System.out.println("exiting game.");
+            System.exit(0);
+
+        });
+
     }
 
     private Component spacingForButtons()
