@@ -4,10 +4,10 @@ import java.util.HashMap;
 
 public class statsMenu {
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(statsMenu::statsMenuGUI);
-    }
-    private static void statsMenuGUI() {
+    // public static void main(String[] args) {
+    //     SwingUtilities.invokeLater(statsMenu::statsMenuGUI);
+    // }
+    public statsMenu() {
         Pet myPet = new Pet1("Fido", 100, 100, 100, 100);
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -95,7 +95,7 @@ public class statsMenu {
         scoreLabel.setBounds(30, 220, 100, 40);
         mainPanel.add(scoreLabel);
 
-        JLabel petLabel = new JLabel(myPet.getName());
+        JLabel petLabel = new JLabel(Pet.getName());
         petLabel.setFont(new Font("Comic Sanns MS", Font.BOLD, 24));
         petLabel.setBounds(30, 200, 100, 20);
         mainPanel.add(petLabel);

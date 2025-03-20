@@ -19,7 +19,7 @@ public abstract class Pet {
     private boolean isAngry = false;
 
     //PetState variable
-    PetState state;
+    Pet state;
 
     //basic constructor all pets will use
     public Pet(String name, int maxHealth, int maxSleep, int maxFullness, int maxHappiness) {
@@ -62,7 +62,7 @@ public abstract class Pet {
         this.happiness = happiness;
     }
 
-    public void setState(PetState state) {
+    public void setState(Pet state) {
         this.state = state;
     }
 }
