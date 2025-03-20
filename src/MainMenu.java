@@ -11,6 +11,29 @@ import java.awt.*;
 
 public class MainMenu extends JFrame
 {
+    ImageIcon rectangleIcon;
+    ImageIcon welcomeText;
+    ImageIcon newGameButtonIcon;
+    ImageIcon loadGameButtonIcon;
+    ImageIcon tutorialButtonIcon;
+    ImageIcon pcButtonIcon;
+    ImageIcon exitButtonIcon;
+
+    ImageIcon bluePet;
+    ImageIcon redPet;
+    ImageIcon pinkPet;
+
+    JLabel rectangleLabel;
+    JLabel welcomeTextLabel;
+    JLabel bluePetLabel;
+    JLabel redPetLabel;
+    JLabel pinkPetLabel;
+
+    JButton newGameButton;
+    JButton loadGameButton;
+    JButton tutorialButton;
+    JButton pcButton;
+    JButton exitButton;
     
     //constructor
     public MainMenu()
@@ -20,18 +43,32 @@ public class MainMenu extends JFrame
         super("Main Menu - PixelPal");
 
         //load the images and convert to labels
-        ImageIcon rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
-        ImageIcon welcomeText = new ImageIcon(getClass().getResource("/images/balsamiqAssets/welcomeText.png"));
-        ImageIcon bluePet = new ImageIcon(getClass().getResource("/images/petIcons/mainMenuPetAssets/bluePet.png"));
-        ImageIcon redPet = new ImageIcon(getClass().getResource("/images/petIcons/mainMenuPetAssets/redPet.png"));
-        ImageIcon pinkPet = new ImageIcon(getClass().getResource("/images/petIcons/mainMenuPetAssets/pinkPet.png"));
+        this.rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
+        this.welcomeText = new ImageIcon(getClass().getResource("/images/balsamiqAssets/welcomeText.png"));
+        this.bluePet = new ImageIcon(getClass().getResource("/images/petIcons/mainMenuPetAssets/bluePet.png"));
+        this.redPet = new ImageIcon(getClass().getResource("/images/petIcons/mainMenuPetAssets/redPet.png"));
+        this.pinkPet = new ImageIcon(getClass().getResource("/images/petIcons/mainMenuPetAssets/pinkPet.png"));
+        this.newGameButtonIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/newGameButton.png"));
+        this.loadGameButtonIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/loadGameButton.png"));
+        this.tutorialButtonIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/tutorialButton.png"));
+        this.pcButtonIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/pcButton.png"));
+        this.exitButtonIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/exitButton.png"));
+
 
         //create labels for the images
-        JLabel rectangleLabel = new JLabel(rectangleIcon);
-        JLabel welcomeTextLabel = new JLabel(welcomeText);  
-        JLabel bluePetLabel = new JLabel(bluePet);  
-        JLabel redPetLabel = new JLabel(redPet); 
-        JLabel pinkPetLabel = new JLabel(pinkPet); 
+        this.rectangleLabel = new JLabel(rectangleIcon);
+        this.welcomeTextLabel = new JLabel(welcomeText);  
+        this.bluePetLabel = new JLabel(bluePet);  
+        this.redPetLabel = new JLabel(redPet); 
+        this.pinkPetLabel = new JLabel(pinkPet);
+
+        this.newGameButton = new JButton(this.newGameButtonIcon);
+        this.loadGameButton = new JButton(this.loadGameButtonIcon);
+        this.tutorialButton = new JButton(this.tutorialButtonIcon);
+        this.pcButton = new JButton(this.pcButtonIcon);
+        this.exitButton = new JButton(this.exitButtonIcon);
+
+        setDefaultButtonOff(this.newGameButton);
 
         //default setup for the window
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -57,6 +94,8 @@ public class MainMenu extends JFrame
         redPetLabel.setBorder(new EmptyBorder(50, 00, 0, 0));
         pinkPetLabel.setBorder(new EmptyBorder(0, 0, 50, 900));
 
+            // --- TOP PANEL ---
+
         //make a seperate top panel for the text and 2 pet icons
         JPanel panelForTop = new JPanel();
         panelForTop.setOpaque(false); //make it transperent
@@ -71,9 +110,37 @@ public class MainMenu extends JFrame
         //add to panel
         mainMenuPanel.add(rectangleLabel, BorderLayout.CENTER);
 
+            // --- BUTTONS PANEL ---
+
+        JPanel centerdPanelForButtons = new JPanel();
+        centerdPanelForButtons.setOpaque(false);
+        //make a new box layout for the buttons
+        BoxLayout centeredButtonLayout = new BoxLayout(centerdPanelForButtons, BoxLayout.Y_AXIS);
+        centerdPanelForButtons.setLayout(centeredButtonLayout);
+
+        newGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        //newGameButton.setBorder(new EmptyBorder(20,0,0,0)); //move the new game button a bit away from title
+        loadGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        tutorialButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        pcButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        exitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        //add the buttons to the panel
+        centerdPanelForButtons.add(newGameButton);
+        centerdPanelForButtons.add(spacingForButtons()); 
+        centerdPanelForButtons.add(loadGameButton);
+        centerdPanelForButtons.add(spacingForButtons());
+        centerdPanelForButtons.add(tutorialButton);
+        centerdPanelForButtons.add(spacingForButtons());
+        centerdPanelForButtons.add(pcButton);
+        centerdPanelForButtons.add(spacingForButtons());
+        centerdPanelForButtons.add(exitButton);
+
+
         //add to the rectangle asset
         rectangleLabel.add(panelForTop, BorderLayout.NORTH);
         rectangleLabel.add(pinkPetLabel, BorderLayout.SOUTH);
+        rectangleLabel.add(centerdPanelForButtons, BorderLayout.CENTER);
 
         //add panel to frame
         this.add(mainMenuPanel);
@@ -82,4 +149,22 @@ public class MainMenu extends JFrame
         this.setVisible(true);
     }
 
+    //this method sets the default button assets off 
+    private void setDefaultButtonOff(JButton button)
+    {
+        button.setBorderPainted(false);
+        button.setContentAreaFilled(false);
+        button.setFocusPainted(false);
+        button.setOpaque(false);
+    }
+
+    private Component spacingForButtons()
+    {
+
+        Component verticalSpacing = Box.createVerticalStrut(20);
+
+        return verticalSpacing;
+    }
+
 }
+

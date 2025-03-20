@@ -13,7 +13,7 @@ public class main {
 
         //display main menu
         SwingUtilities.invokeLater(() -> new MainMenu());
-        SwingUtilities.invokeLater(() -> new statsMenu());
+        //SwingUtilities.invokeLater(() -> new statsMenu());
 
     }
 
