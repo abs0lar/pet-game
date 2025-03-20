@@ -8,6 +8,7 @@ public class statsMenu {
         SwingUtilities.invokeLater(statsMenu::statsMenuGUI);
     }
     private static void statsMenuGUI() {
+        Pet myPet = new Pet1("Fido", 100, 100, 100, 100);
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1200, 800);
@@ -94,7 +95,7 @@ public class statsMenu {
         scoreLabel.setBounds(30, 220, 100, 40);
         mainPanel.add(scoreLabel);
 
-        JLabel petLabel = new JLabel(petStats.get("petName"));
+        JLabel petLabel = new JLabel(myPet.getName());
         petLabel.setFont(new Font("Comic Sanns MS", Font.BOLD, 24));
         petLabel.setBounds(30, 200, 100, 20);
         mainPanel.add(petLabel);
