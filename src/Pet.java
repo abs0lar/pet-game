@@ -1,24 +1,38 @@
+/**
+ * Abstract class representing a pet with basic attributes like health, sleep, fullness, and happiness.
+ * This class serves as a base for specific pet types.
+ * 
+ * Author: Elvis Thai
+ */
 public abstract class Pet {
     //basic pet attributes
-    private String name;
-    private int health;
-    private int sleep;
-    private int fullness;
-    private int happiness;
+    private String name;  
+    private int health;       
+    private int sleep;         
+    private int fullness;       
+    private int happiness;    
 
     //maximum stats for the pets
-    private final int maxHealth;
-    private final int maxSleep;
-    private final int maxFullness;
+    private final int maxHealth;   
+    private final int maxSleep;   
+    private final int maxFullness; 
     private final int maxHappiness;
 
     //different states a pet can be in
-    private boolean isDead = false;
-    private boolean isSleeping = false;
-    private boolean isHungry = false;
-    private boolean isAngry = false;
+    private boolean isDead = false;  
+    private boolean isSleeping = false; 
+    private boolean isHungry = false; 
+    private boolean isAngry = false;   
 
-    //basic constructor all pets will use
+    /**
+     * Constructor to initialize a pet with a name and maximum stats.
+     * 
+     * @param name The name of the pet.
+     * @param maxHealth The maximum health the pet can have.
+     * @param maxSleep The maximum sleep the pet can have.
+     * @param maxFullness The maximum fullness the pet can have.
+     * @param maxHappiness The maximum happiness the pet can have.
+     */
     public Pet(String name, int maxHealth, int maxSleep, int maxFullness, int maxHappiness) {
         this.name = name;
         this.maxHealth = maxHealth;
@@ -33,52 +47,148 @@ public abstract class Pet {
     }
 
     //getter methods
+
+    /**
+     * Returns the name of the pet.
+     * 
+     * @return The name of the pet.
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the current health of the pet.
+     * 
+     * @return The health of the pet.
+     */
     public int getHealth() {
         return health;
     }
 
+    /**
+     * Returns the current happiness level of the pet.
+     * 
+     * @return The happiness of the pet.
+     */
     public int getHappiness() {
         return happiness;
     }
 
+    /**
+     * Returns the current fullness level of the pet.
+     * 
+     * @return The fullness of the pet.
+     */
     public int getFullness(){
         return fullness;
     }
 
+    /**
+     * Returns the current sleep level of the pet.
+     * 
+     * @return The sleep of the pet.
+     */
     public int getSleep(){
         return sleep;
     }
 
     //setter methods
+
+    /**
+     * Sets the name of the pet.
+     * 
+     * @param name The new name of the pet.
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     * Sets the health of the pet.
+     * The value is clamped between 0 and the pet's maximum health.
+     * 
+     * @param health The new health value.
+     */
     public void setHealth(int health) {
-        this.health = health;
+        this.health = Math.max(0, Math.min(health, maxHealth));
     }
 
+    /**
+     * Sets the happiness level of the pet.
+     * The value is clamped between 0 and the pet's maximum happiness.
+     * 
+     * @param happiness The new happiness level.
+     */
     public void setHappiness(int happiness) {
-        this.happiness = happiness;
+        this.happiness = Math.max(0, Math.min(happiness, maxHappiness));
     }
 
+    /**
+     * Sets the fullness level of the pet.
+     * The value is clamped between 0 and the pet's maximum fullness.
+     * 
+     * @param fullness The new fullness level.
+     */
     public void setFullness(int fullness) {
-        this.fullness = fullness;
+        this.fullness = Math.max(0, Math.min(fullness, maxFullness));
     }
-    
-    public void setSleep(int sleep) {
-        this.sleep = sleep;
-    }    
 
-    //method that will check stats and update state if needed 
+    /**
+     * Sets the sleep level of the pet.
+     * The value is clamped between 0 and the pet's maximum sleep.
+     * 
+     * @param sleep The new sleep level.
+     */
+    public void setSleep(int sleep) {
+        this.sleep = Math.max(0, Math.min(sleep, maxSleep));
+    }
+
+    /**
+     * Updates the pet's state based on its current stats.
+     * This method checks if the pet is hungry, sleeping, angry, or dead.
+     * The state flags are updated accordingly.
+     */
     public void updateState() {
         isHungry = fullness < (maxFullness / 4);
         isSleeping = sleep < (maxSleep / 4);
         isAngry = happiness < (maxHappiness / 4);
         isDead = health <= 0 || fullness == 0 || sleep == 0;
+    }
+
+    /**
+     * Returns whether the pet is dead.
+     * 
+     * @return True if the pet is dead, otherwise false.
+     */
+    public boolean isDead() {
+        return isDead;
+    }
+
+    /**
+     * Returns whether the pet is sleeping.
+     * 
+     * @return True if the pet is sleeping, otherwise false.
+     */
+    public boolean isSleeping() {
+        return isSleeping;
+    }
+
+    /**
+     * Returns whether the pet is hungry.
+     * 
+     * @return True if the pet is hungry, otherwise false.
+     */
+    public boolean isHungry() {
+        return isHungry;
+    }
+
+    /**
+     * Returns whether the pet is angry.
+     * 
+     * @return True if the pet is angry, otherwise false.
+     */
+    public boolean isAngry() {
+        return isAngry;
     }
 }
