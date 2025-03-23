@@ -87,8 +87,8 @@ public class MainMenu extends JFrame
         //add a border to the label so it fits inside the rectangle
         welcomeTextLabel.setBorder(new EmptyBorder(50, 0, 0, 0));
         bluePetLabel.setBorder(new EmptyBorder(50, 0, 0, 0));
-        redPetLabel.setBorder(new EmptyBorder(50, 0, 0, 0));
-        pinkPetLabel.setBorder(new EmptyBorder(0, 0, 50, 900));
+        redPetLabel.setBorder(new EmptyBorder(60, 0, 0, 0));
+        pinkPetLabel.setBorder(new EmptyBorder(0, 0, 60, 900));
 
             /// --- TOP PANEL ---
 

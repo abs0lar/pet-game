@@ -77,7 +77,7 @@ public class parentalControls extends JFrame
         this.pcTextLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         //add a border to the label so it fits inside the rectangle
-        this.pcTextLabel.setBorder(new EmptyBorder(50, 0, 0, 410));
+        this.pcTextLabel.setBorder(new EmptyBorder(60, 0, 0, 410));
 
             /// --- TOP PANEL ---
 
