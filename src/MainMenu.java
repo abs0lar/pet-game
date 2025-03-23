@@ -1,5 +1,5 @@
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
+import javax.swing.border.*;
 import java.awt.*;
 
 /**
@@ -10,6 +10,8 @@ import java.awt.*;
 
 public class MainMenu extends JFrame
 {
+
+    //Instance Variables
     ImageIcon rectangleIcon;
     ImageIcon welcomeText;
     ImageIcon newGameButtonIcon;
@@ -38,8 +40,10 @@ public class MainMenu extends JFrame
     public MainMenu()
     {
 
-        //set window title
-        super("Main Menu - PixelPal");
+        //default setup for the window
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setSize(1200, 900);  
+        this.setLocationRelativeTo(null);
 
         //load the images and convert to labels
         this.rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
@@ -66,11 +70,6 @@ public class MainMenu extends JFrame
         this.tutorialButton = new JButton(this.tutorialButtonIcon);
         this.pcButton = new JButton(this.pcButtonIcon);
         this.exitGameButton = new JButton(this.exitButtonIcon);
-
-        //default setup for the window
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setSize(1200, 900);  
-        this.setLocationRelativeTo(null);
 
         //make a new panel
         JPanel mainMenuPanel = new JPanel();
@@ -139,13 +138,6 @@ public class MainMenu extends JFrame
         rectangleLabel.add(pinkPetLabel, BorderLayout.SOUTH);
         rectangleLabel.add(centerdPanelForButtons, BorderLayout.CENTER);
 
-        //add panel to frame
-        this.add(mainMenuPanel);
-
-
-        this.setVisible(true);
-
-
         //exit button
         exitGameButton.addActionListener(e -> {
 
@@ -155,6 +147,13 @@ public class MainMenu extends JFrame
             System.exit(0);
 
         });
+
+
+        //add panel to frame
+        this.add(mainMenuPanel);
+
+
+        this.setVisible(true);
 
     }
 
