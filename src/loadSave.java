@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.util.HashMap;
 
 public class loadSave{
-    public int petHappiness;
 
     public static HashMap<String,String> loadGame(String filename){
         String seperater = ",";  
@@ -67,10 +66,4 @@ public class loadSave{
         }
     }
     
-
-    public static void main(String[] args){
-        System.out.println(loadGame("stats.csv"));
-        HashMap<String, String> petStats = loadSave.loadGame("stats.csv");
-        petStats.put("petHappiness", "0");
-    }
 }
