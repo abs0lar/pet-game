@@ -10,13 +10,15 @@ public abstract class Pet {
     private int health;       
     private int sleep;         
     private int fullness;       
-    private int happiness;    
+    private int happiness;
+    private int specialStat;
 
     //maximum stats for the pets
     private final int maxHealth;   
     private final int maxSleep;   
     private final int maxFullness; 
     private final int maxHappiness;
+    private final int maxSpecialStat;
 
     //different states a pet can be in
     private boolean isDead = false;  
@@ -32,18 +34,21 @@ public abstract class Pet {
      * @param maxSleep The maximum sleep the pet can have.
      * @param maxFullness The maximum fullness the pet can have.
      * @param maxHappiness The maximum happiness the pet can have.
+     * @param maxSpecialStat The maximum effect the pet's special stat can have
      */
-    public Pet(String name, int maxHealth, int maxSleep, int maxFullness, int maxHappiness) {
+    public Pet(String name, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat) {
         this.name = name;
         this.maxHealth = maxHealth;
         this.maxSleep = maxSleep;
         this.maxFullness = maxFullness;
         this.maxHappiness = maxHappiness;
+        this.maxSpecialStat = maxSpecialStat;
 
         this.health = maxHealth;
         this.sleep = maxSleep;
         this.fullness = maxFullness;
         this.happiness = maxHappiness;
+        this.specialStat = maxSpecialStat;
     }
 
     //getter methods
@@ -64,6 +69,16 @@ public abstract class Pet {
      */
     public int getHealth() {
         return health;
+    }
+
+
+    /**
+     * Returns the current status of the pet's special stat (if applicable).
+     * 
+     * @return The special stat of the pet.
+     */
+    public int getSpecialStat() {
+        return specialStat;
     }
 
     /**
@@ -112,6 +127,16 @@ public abstract class Pet {
      */
     public void setHealth(int health) {
         this.health = Math.max(0, Math.min(health, maxHealth));
+    }
+
+    /**
+     * Sets the health of the pet.
+     * The value is clamped between 0 and the pet's maximum health.
+     * 
+     * @param specialStat The new health value.
+     */
+    public void setSpecialStat(int specialStat) {
+        this.health = Math.max(0, Math.min(specialStat, maxSpecialStat));
     }
 
     /**
