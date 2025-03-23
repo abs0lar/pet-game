@@ -87,10 +87,10 @@ public class MainMenu extends JFrame
         //add a border to the label so it fits inside the rectangle
         welcomeTextLabel.setBorder(new EmptyBorder(50, 0, 0, 0));
         bluePetLabel.setBorder(new EmptyBorder(50, 0, 0, 0));
-        redPetLabel.setBorder(new EmptyBorder(50, 00, 0, 0));
+        redPetLabel.setBorder(new EmptyBorder(50, 0, 0, 0));
         pinkPetLabel.setBorder(new EmptyBorder(0, 0, 50, 900));
 
-            // --- TOP PANEL ---
+            /// --- TOP PANEL ---
 
         //make a seperate top panel for the text and 2 pet icons
         JPanel panelForTop = new JPanel();
@@ -106,7 +106,7 @@ public class MainMenu extends JFrame
         //add to panel
         mainMenuPanel.add(rectangleLabel, BorderLayout.CENTER);
 
-            // --- BUTTONS PANEL ---
+            /// --- BUTTONS PANEL ---
 
         JPanel centerdPanelForButtons = new JPanel();
         centerdPanelForButtons.setOpaque(false);
@@ -114,12 +114,12 @@ public class MainMenu extends JFrame
         BoxLayout centeredButtonLayout = new BoxLayout(centerdPanelForButtons, BoxLayout.Y_AXIS);
         centerdPanelForButtons.setLayout(centeredButtonLayout);
 
-        newGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        this.newGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         //newGameButton.setBorder(new EmptyBorder(20,0,0,0)); //move the new game button a bit away from title
-        loadGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        tutorialButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        pcButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        exitGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        this.loadGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        this.tutorialButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        this.pcButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        this.exitGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         //add the buttons to the panel
         centerdPanelForButtons.add(newGameButton);

@@ -19,6 +19,7 @@ public class parentalControls extends JFrame
     private ImageIcon viewStatsIcon;
     private ImageIcon resetStatsIcon;
     private ImageIcon revivePetIcon;
+    private ImageIcon backIcon;
 
     private JLabel pcTextLabel;
     private JLabel rectangleLabel;
@@ -27,6 +28,7 @@ public class parentalControls extends JFrame
     private JButton viewStatsButton;
     private JButton resetStatsButton;
     private JButton revivePetButton;
+    private JButton backButton;
 
     //Construcor
     public parentalControls()
@@ -44,6 +46,7 @@ public class parentalControls extends JFrame
         this.viewStatsIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/viewStatsButton.png"));
         this.resetStatsIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/resetStatsButton.png"));
         this.revivePetIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/revivePetButton.png"));
+        this.backIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/backButton.png"));
 
         this.rectangleLabel = new JLabel(rectangleIcon);
         this.pcTextLabel = new JLabel(pcText);
@@ -52,8 +55,9 @@ public class parentalControls extends JFrame
         this.viewStatsButton = new JButton(this.viewStatsIcon);
         this.resetStatsButton = new JButton(this.resetStatsIcon);
         this.revivePetButton = new JButton(this.revivePetIcon);
+        this.backButton = new JButton(this.backIcon);
 
-            // --- MAIN PANEL ---
+            /// --- MAIN PANEL ---
 
         //make a new panel
         JPanel parentalControlsPanel = new JPanel();
@@ -62,7 +66,7 @@ public class parentalControls extends JFrame
         parentalControlsPanel.setLayout(myLayout);
 
 
-            // --- RECTANGLE LABEL ---
+            /// --- RECTANGLE LABEL ---
 
         //set the rectangle to be centred
         this.rectangleLabel.setHorizontalAlignment(SwingConstants.CENTER);
@@ -75,7 +79,7 @@ public class parentalControls extends JFrame
         //add a border to the label so it fits inside the rectangle
         this.pcTextLabel.setBorder(new EmptyBorder(50, 0, 0, 410));
 
-            // --- TOP PANEL ---
+            /// --- TOP PANEL ---
 
         //make a seperate top panel for the parental controls text
         JPanel panelForTop = new JPanel();
@@ -90,6 +94,50 @@ public class parentalControls extends JFrame
         //add it to the rectangle label
         this.rectangleLabel.add(panelForTop, BorderLayout.NORTH);
 
+           /// --- BUTTONS PANEL ---
+
+        JPanel panelForButtons = new JPanel();
+        panelForButtons.setOpaque(false);
+        //make a new box layout for the buttons
+        BoxLayout centeredButtonLayout = new BoxLayout(panelForButtons, BoxLayout.Y_AXIS);
+        panelForButtons.setLayout(centeredButtonLayout);
+
+        this.setRestrictionsButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.viewStatsButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.resetStatsButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.revivePetButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.backButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        // move the panel so it fits within the rectangle
+        panelForButtons.setBorder(BorderFactory.createEmptyBorder(50, 100, 0, 0));
+
+        //add the buttons to the panel
+        panelForButtons.add(this.setRestrictionsButton);
+        panelForButtons.add(spacingForButtons()); 
+        panelForButtons.add(this.viewStatsButton);
+        panelForButtons.add(spacingForButtons());
+        panelForButtons.add(this.resetStatsButton);
+        panelForButtons.add(spacingForButtons());
+        panelForButtons.add(this.revivePetButton);
+        panelForButtons.add(spacingForButtons());
+        panelForButtons.add(this.backButton);
+
+        //add button panel to rectangle label
+        this.rectangleLabel.add(panelForButtons, BorderLayout.CENTER);
+
+
+            /// --- BUTTON ACTIONS ---
+        
+        backButton.addActionListener(e -> {
+
+            //make a new instance of the parental controls class
+            new MainMenu();
+
+            //close the main menu
+            dispose();
+            System.out.println("switching to main menu");
+
+        });
 
 
         // add all attributes to the main panel
@@ -101,6 +149,15 @@ public class parentalControls extends JFrame
 
 
 
+    }
+
+
+    private Component spacingForButtons()
+    {
+
+        Component verticalSpacing = Box.createVerticalStrut(20);
+
+        return verticalSpacing;
     }
 
 }
