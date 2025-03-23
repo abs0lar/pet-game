@@ -14,6 +14,12 @@ public class parentalControls extends JFrame
  
     //Instance variables
     ImageIcon rectangleIcon;
+    ImageIcon pcText;
+    ImageIcon setRestrictionsIcon;
+    ImageIcon viewStatsIcon;
+    ImageIcon resetStatsIcon;
+    ImageIcon revivePetIcon;
+
 
     //Construcor
     public parentalControls()
@@ -27,6 +33,11 @@ public class parentalControls extends JFrame
 
         //load the images
         this.rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
+        this.pcText = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/pcText.png"));
+        this.setRestrictionsIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/setRestrictionsButton.png"));
+        this.viewStatsIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/viewStatsButton.png"));
+        this.resetStatsIcon = new ImageIcon(getClass().getResource("images/balsamiqAssets/parentalControlAssets/resetStatsButton.png"));
+        this.revivePetIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/revivePetButton.png"));
 
 
             // --- Main Panel ---
