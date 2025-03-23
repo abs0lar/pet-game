@@ -26,7 +26,7 @@ public class loadSave{
             }
 
             if (keys != null && values != null) {
-                for (int i = 0; i < 7; i++) {
+                for (int i = 0; i < 6; i++) {
                     petStats.put(keys[i], values[i]);
                 }
             }
@@ -37,7 +37,7 @@ public class loadSave{
     }
 
 
-    public static void saveGame(statsMenu pet, String filename) {
+    public static void saveGame(Pet pet, String filename) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
             String[] keys = {"petName", "petFullness", "petSleepiness", "petHapiness", "playtime", "petSpecialStat", "petHealth"};
             StringBuilder header = new StringBuilder();
@@ -51,13 +51,13 @@ public class loadSave{
             writer.newLine();
     
             StringBuilder values = new StringBuilder();
-            values.append(pet.getPetName()).append(",");
-            values.append(pet.getPetFullness()).append(",");
-            values.append(pet.getPetSleepiness()).append(",");
-            values.append(pet.getPetHappiness()).append(",");
-            values.append(pet.getPlayTime()).append(",");
-            values.append(pet.getPetSpecialStat()).append(",");
-            values.append(pet.getPetHealth()).append(",");
+            values.append(pet.getName()).append(",");
+            values.append(pet.getFullness()).append(",");
+            values.append(pet.getSleep()).append(",");
+            values.append(pet.getHappiness()).append(",");
+            //values.append(pet.getPlayTime()).append(",");
+            values.append(pet.getSpecialStat()).append(",");
+            values.append(pet.getHealth()).append(",");
 
             writer.write(values.toString());
             writer.newLine();
@@ -74,5 +74,3 @@ public class loadSave{
         petStats.put("petHappiness", "0");
     }
 }
-
-    
