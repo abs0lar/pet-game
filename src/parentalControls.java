@@ -39,7 +39,8 @@ public class parentalControls extends JFrame
         this.setSize(1200, 900);  
         this.setLocationRelativeTo(null);
 
-        //load the images
+            /// --- Load Images ---
+                    
         this.rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
         this.pcText = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/pcText.png"));
         this.setRestrictionsIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/setRestrictionsButton.png"));
@@ -71,7 +72,7 @@ public class parentalControls extends JFrame
         //set the rectangle to be centred
         this.rectangleLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        //make a new layout (we well add components to the rectangle label)javac -d bin src/main.java src/MainMenu.java src/parentalControls.java
+        //make a new layout (we well add components to the rectangle label)
         this.rectangleLabel.setLayout(new BorderLayout());
 
         this.pcTextLabel.setHorizontalAlignment(SwingConstants.CENTER);
@@ -151,7 +152,11 @@ public class parentalControls extends JFrame
 
     }
 
-
+    /**
+     * this function returns a value for the button spacing
+     * 
+     * @return spacing value
+     */
     private Component spacingForButtons()
     {
 

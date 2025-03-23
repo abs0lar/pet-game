@@ -45,7 +45,8 @@ public class MainMenu extends JFrame
         this.setSize(1200, 900);  
         this.setLocationRelativeTo(null);
 
-        //load the images and convert to labels
+            /// --- Load Images ---
+                            
         this.rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
         this.welcomeText = new ImageIcon(getClass().getResource("/images/balsamiqAssets/welcomeText.png"));
         this.bluePet = new ImageIcon(getClass().getResource("/images/petIcons/mainMenuPetAssets/bluePet.png"));
@@ -57,7 +58,6 @@ public class MainMenu extends JFrame
         this.pcButtonIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/pcButton.png"));
         this.exitButtonIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/exitButton.png"));
 
-
         //create labels for the images
         this.rectangleLabel = new JLabel(rectangleIcon);
         this.welcomeTextLabel = new JLabel(welcomeText);  
@@ -65,6 +65,7 @@ public class MainMenu extends JFrame
         this.redPetLabel = new JLabel(redPet); 
         this.pinkPetLabel = new JLabel(pinkPet);
 
+        //make buttons
         this.newGameButton = new JButton(this.newGameButtonIcon);
         this.loadGameButton = new JButton(this.loadGameButtonIcon);
         this.tutorialButton = new JButton(this.tutorialButtonIcon);
@@ -163,6 +164,18 @@ public class MainMenu extends JFrame
 
         });
 
+        //new game button
+        newGameButton.addActionListener(e -> {
+
+            //make a new instance of the parental controls class
+            new petSelect();
+
+            //close the main menu
+            dispose();
+            System.out.println("switching to pet select");
+
+        });
+
         //add panel to frame
         this.add(mainMenuPanel);
 
@@ -171,6 +184,11 @@ public class MainMenu extends JFrame
 
     }
 
+    /**
+     * this function returns a value for the button spacing
+     * 
+     * @return spacing value
+     */
     private Component spacingForButtons()
     {
 
