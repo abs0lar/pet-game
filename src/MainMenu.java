@@ -138,16 +138,30 @@ public class MainMenu extends JFrame
         rectangleLabel.add(pinkPetLabel, BorderLayout.SOUTH);
         rectangleLabel.add(centerdPanelForButtons, BorderLayout.CENTER);
 
+
+            /// --- BUTTON ACTIONS ---
+
         //exit button
         exitGameButton.addActionListener(e -> {
 
             //code here for saving the file or anything else before the game exits
 
-            System.out.println("exiting game.");
+            System.out.println("exiting game");
             System.exit(0);
 
         });
 
+        //parental controls button
+        pcButton.addActionListener(e -> {
+
+            //make a new instance of the parental controls class
+            new parentalControls();
+
+            //close the main menu
+            dispose();
+            System.out.println("switching to parental controls menu");
+
+        });
 
         //add panel to frame
         this.add(mainMenuPanel);

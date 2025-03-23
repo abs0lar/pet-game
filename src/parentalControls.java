@@ -29,6 +29,19 @@ public class parentalControls extends JFrame
         this.rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
 
 
+            // --- Main Panel ---
+
+        //make a new panel
+        JPanel parentalControlsPanel = new JPanel();
+        BorderLayout myLayout = new BorderLayout();
+        //set the layout
+        parentalControlsPanel.setLayout(myLayout);
+
+        //add panel to frame
+        this.add(parentalControlsPanel);
+
+
+
 
     }
 
