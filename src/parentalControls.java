@@ -13,20 +13,20 @@ public class parentalControls extends JFrame
 {
  
     //Instance variables
-    ImageIcon rectangleIcon;
-    ImageIcon pcText;
-    ImageIcon setRestrictionsIcon;
-    ImageIcon viewStatsIcon;
-    ImageIcon resetStatsIcon;
-    ImageIcon revivePetIcon;
+    private ImageIcon rectangleIcon;
+    private ImageIcon pcText;
+    private ImageIcon setRestrictionsIcon;
+    private ImageIcon viewStatsIcon;
+    private ImageIcon resetStatsIcon;
+    private ImageIcon revivePetIcon;
 
-    JLabel pcTextLabel;
-    JLabel rectangleLabel;
+    private JLabel pcTextLabel;
+    private JLabel rectangleLabel;
 
-    JButton setRestrictionsButton;
-    JButton viewStatsButton;
-    JButton resetStatsButton;
-    JButton revivePetButton;
+    private JButton setRestrictionsButton;
+    private JButton viewStatsButton;
+    private JButton resetStatsButton;
+    private JButton revivePetButton;
 
     //Construcor
     public parentalControls()

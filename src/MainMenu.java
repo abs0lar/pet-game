@@ -12,29 +12,29 @@ public class MainMenu extends JFrame
 {
 
     //Instance Variables
-    ImageIcon rectangleIcon;
-    ImageIcon welcomeText;
-    ImageIcon newGameButtonIcon;
-    ImageIcon loadGameButtonIcon;
-    ImageIcon tutorialButtonIcon;
-    ImageIcon pcButtonIcon;
-    ImageIcon exitButtonIcon;
+    private ImageIcon rectangleIcon;
+    private ImageIcon welcomeText;
+    private ImageIcon newGameButtonIcon;
+    private ImageIcon loadGameButtonIcon;
+    private ImageIcon tutorialButtonIcon;
+    private ImageIcon pcButtonIcon;
+    private ImageIcon exitButtonIcon;
 
-    ImageIcon bluePet;
-    ImageIcon redPet;
-    ImageIcon pinkPet;
+    private ImageIcon bluePet;
+    private ImageIcon redPet;
+    private ImageIcon pinkPet;
 
-    JLabel rectangleLabel;
-    JLabel welcomeTextLabel;
-    JLabel bluePetLabel;
-    JLabel redPetLabel;
-    JLabel pinkPetLabel;
+    private JLabel rectangleLabel;
+    private JLabel welcomeTextLabel;
+    private JLabel bluePetLabel;
+    private JLabel redPetLabel;
+    private JLabel pinkPetLabel;
 
-    JButton newGameButton;
-    JButton loadGameButton;
-    JButton tutorialButton;
-    JButton pcButton;
-    JButton exitGameButton;
+    private JButton newGameButton;
+    private JButton loadGameButton;
+    private JButton tutorialButton;
+    private JButton pcButton;
+    private JButton exitGameButton;
     
     //constructor
     public MainMenu()
