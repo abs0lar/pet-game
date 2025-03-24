@@ -1,18 +1,36 @@
 import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class gameScreen {
+    private String saveFileName;
 
-    public gameScreen() {
-        HashMap<String,String> petStats = loadSave.loadGame("stats.csv");
+    public gameScreen(String saveFileName) {
+        this.saveFileName = saveFileName;
+        HashMap<String,String> petStats;
 
-        Pet myPet = new Pet1(petStats.get("petName"), Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")), Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")), Integer.parseInt(petStats.get("petSpecialStat")));
+        switch (saveFileName) {
+            case "stats1.csv":
+                petStats = loadSave.loadGame("stats1.csv");
+                break;
+            case "stats2.csv":
+                petStats = loadSave.loadGame("stats2.csv");
+                break;
+            default:
+                petStats = loadSave.loadGame("stats3.csv");
+                break;
+
+        }
+        Pet myPet = new Pet1(petStats.get("petName"), petStats.get("petImage"), Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")), Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")), Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
         myPet.setFullness(Integer.parseInt(petStats.get("petFullness")));
         myPet.setHappiness(Integer.parseInt(petStats.get("petHappiness")));
         myPet.setHealth(Integer.parseInt(petStats.get("petHealth")));
         myPet.setSleep(Integer.parseInt(petStats.get("petSleep")));
         myPet.setName(petStats.get("petName"));
+        myPet.setSprite(petStats.get("petImage"));
+        myPet.setType(Integer.parseInt(petStats.get("petType")));
 
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -23,13 +41,13 @@ public class gameScreen {
         JPanel mainPanel = new JPanel() {
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                ImageIcon background = new ImageIcon("bkg.png");
+                ImageIcon background = new ImageIcon("images/bkg.png");
                 g.drawImage(background.getImage(), 0, 0, getWidth(), getHeight(), this);
             }
             };
     
         mainPanel.setLayout(null);
-        ImageIcon originalIcon = new ImageIcon("normal_Red.png");
+        ImageIcon originalIcon = new ImageIcon(myPet.getSprite());
         Image originalImage = originalIcon.getImage();
         Image scaledImage = originalImage.getScaledInstance(200, 200, Image.SCALE_SMOOTH);
         ImageIcon newIcon = new ImageIcon(scaledImage);
@@ -126,12 +144,40 @@ public class gameScreen {
     
 
     JButton returnButton = new JButton("Return to Main Menu");
-    returnButton.setBounds(880, 750, 300, 60);
+    returnButton.setBounds(880, 720, 300, 60);
     returnButton.setBackground(Color.GREEN);
     returnButton.setForeground(Color.BLACK);
     returnButton.setFont(new Font("Arial", Font.BOLD, 18));
     mainPanel.add(returnButton);
-    }
     
+
+    JButton saveButton = new JButton("Save Game");
+    saveButton.setBounds(880, 790, 300, 60);
+    saveButton.setBackground(Color.GREEN);
+    saveButton.setForeground(Color.BLACK);
+    saveButton.setFont(new Font("Arial", Font.BOLD, 18));
+    mainPanel.add(saveButton);
+
+
+    saveButton.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+            frame.dispose();
+            new SavesScreen(myPet); 
+        }
+    });
+    
+    returnButton.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+            frame.dispose();
+            new MainMenu(); 
+        }
+    });
+    }
+
+
+    public static void main(String[] args) {
+        new gameScreen("stats1.csv");
+    }
 }
+    
 
