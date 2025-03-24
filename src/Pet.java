@@ -6,12 +6,14 @@
  */
 public abstract class Pet {
     //basic pet attributes
-    private String name;  
+    private String name;
+    private String imgName;
     private int health;       
     private int sleep;         
     private int fullness;       
     private int happiness;
     private int specialStat;
+    private int type;
 
     //maximum stats for the pets
     private final int maxHealth;   
@@ -30,14 +32,18 @@ public abstract class Pet {
      * Constructor to initialize a pet with a name and maximum stats.
      * 
      * @param name The name of the pet.
+     * @param imgName The name of the png file to load.
      * @param maxHealth The maximum health the pet can have.
      * @param maxSleep The maximum sleep the pet can have.
      * @param maxFullness The maximum fullness the pet can have.
      * @param maxHappiness The maximum happiness the pet can have.
      * @param maxSpecialStat The maximum effect the pet's special stat can have
+     * @param type The type of pet (1, 2, or 3)
      */
-    public Pet(String name, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat) {
+    public Pet(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type) {
         this.name = name;
+        this.imgName = imgName;
+        this.type = type;
         this.maxHealth = maxHealth;
         this.maxSleep = maxSleep;
         this.maxFullness = maxFullness;
@@ -60,6 +66,15 @@ public abstract class Pet {
      */
     public String getName() {
         return name;
+    }
+
+    /**
+     * Returns the name of the image file of the pet.
+     * 
+     * @return The png name of the pet sprite.
+     */
+    public String getSprite() {
+        return imgName;
     }
 
     /**
@@ -108,6 +123,15 @@ public abstract class Pet {
         return sleep;
     }
 
+    /**
+     * Returns the type of the pet.
+     * 
+     * @return The type of the pet.
+     */
+    public int getType(){
+        return type;
+    }
+
     //setter methods
 
     /**
@@ -117,6 +141,15 @@ public abstract class Pet {
      */
     public void setName(String name) {
         this.name = name;
+    }
+
+    /**
+     * Sets the name of the pet sprite image to change sprites.
+     * 
+     * @param imgName The new name of the png file.
+     */
+    public void setSprite(String imgName) {
+        this.imgName = imgName;
     }
 
     /**
@@ -130,10 +163,10 @@ public abstract class Pet {
     }
 
     /**
-     * Sets the health of the pet.
-     * The value is clamped between 0 and the pet's maximum health.
+     * Sets the special stat of the pet.
+     * The value is clamped between 0 and the pet's maximum special stat.
      * 
-     * @param specialStat The new health value.
+     * @param specialStat The new special stat value.
      */
     public void setSpecialStat(int specialStat) {
         this.health = Math.max(0, Math.min(specialStat, maxSpecialStat));
@@ -167,6 +200,15 @@ public abstract class Pet {
      */
     public void setSleep(int sleep) {
         this.sleep = Math.max(0, Math.min(sleep, maxSleep));
+    }
+
+    /**
+     * Sets the type of the pet.
+     * 
+     * @param type The type of the pet.
+     */
+    public void setType(int type) {
+        this.type = type;
     }
 
     /**
