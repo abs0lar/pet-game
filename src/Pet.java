@@ -132,6 +132,51 @@ public abstract class Pet {
         return type;
     }
 
+    /**
+ * Returns the maximum health of the pet.
+ * 
+ * @return The maximum health of the pet.
+ */
+public int getMaxHealth() {
+    return maxHealth;
+}
+
+/**
+ * Returns the maximum sleep of the pet.
+ * 
+ * @return The maximum sleep of the pet.
+ */
+public int getMaxSleep() {
+    return maxSleep;
+}
+
+/**
+ * Returns the maximum fullness of the pet.
+ * 
+ * @return The maximum fullness of the pet.
+ */
+public int getMaxFullness() {
+    return maxFullness;
+}
+
+/**
+ * Returns the maximum happiness of the pet.
+ * 
+ * @return The maximum happiness of the pet.
+ */
+public int getMaxHappiness() {
+    return maxHappiness;
+}
+
+/**
+ * Returns the maximum special stat of the pet.
+ * 
+ * @return The maximum special stat of the pet.
+ */
+public int getMaxSpecialStat() {
+    return maxSpecialStat;
+}
+
     //setter methods
 
     /**
