@@ -44,6 +44,7 @@ public class MainMenu extends JFrame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(1200, 900);  
         this.setLocationRelativeTo(null);
+        this.setTitle("PixelPal - Main Menu");
 
             /// --- Load Images ---
                             
@@ -173,6 +174,18 @@ public class MainMenu extends JFrame
             //close the main menu
             dispose();
             System.out.println("switching to pet select");
+
+        });
+
+        //tutorial button
+        tutorialButton.addActionListener(e -> {
+
+            //make a new instance of the parental controls class
+            new tutorialScreen();
+
+            //close the main menu
+            dispose();
+            System.out.println("Switching to tutorial");
 
         });
 
