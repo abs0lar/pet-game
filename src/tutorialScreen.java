@@ -39,7 +39,7 @@ public class tutorialScreen {
         imagePanel.add(Box.createVerticalStrut(10), BorderLayout.NORTH);
         imagePanel.add(tutorialTextLabel, BorderLayout.CENTER);
 
-        //create a "Back to Main Menu" button
+        //creating "Back to Main Menu" button
         JButton backButton = new JButton("Back to Main Menu");
         backButton.setFont(new Font("Arial", Font.BOLD, 18));
         backButton.setFocusPainted(false);
@@ -56,10 +56,9 @@ public class tutorialScreen {
             }
         });
         
-
         //create a panel to hold the button and align it to the bottom right
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setOpaque(false); // Transparent background
+        buttonPanel.setOpaque(false); 
         buttonPanel.add(backButton);
 
         //add the button panel to the bottom of the image panel
