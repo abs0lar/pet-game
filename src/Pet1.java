@@ -57,4 +57,8 @@ public class Pet1 extends Pet {
             setFullness(getFullness() - 10);
         }
     }
+
+    public void giveMed(){
+        
+    }
 }
