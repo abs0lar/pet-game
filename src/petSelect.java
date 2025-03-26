@@ -121,7 +121,7 @@ public class petSelect extends JFrame
         petImageLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent e) {
                 dispose();
-                new gameScreen("stats1.csv");
+                new gameScreen("src/csvFiles/stats1.csv");
             }
         });
         petSelectPanel.add(petImageLabel1);
@@ -140,7 +140,7 @@ public class petSelect extends JFrame
         petImageLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent e) {
                 dispose();
-                new gameScreen("stats2.csv");
+                new gameScreen("src/csvFiles/stats2.csv");
             }
         });
         petSelectPanel.add(petImageLabel2);
@@ -158,7 +158,7 @@ public class petSelect extends JFrame
         petImageLabel3.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent e) {
                 dispose();
-                new gameScreen("stats3.csv");
+                new gameScreen("src/csvFiles/stats3.csv");
             }
         });
         petSelectPanel.add(petImageLabel3);

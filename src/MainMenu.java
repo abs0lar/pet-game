@@ -134,12 +134,10 @@ public class MainMenu extends JFrame
         centerdPanelForButtons.add(spacingForButtons());
         centerdPanelForButtons.add(exitGameButton);
 
-
         //add to the rectangle asset
         rectangleLabel.add(panelForTop, BorderLayout.NORTH);
         rectangleLabel.add(pinkPetLabel, BorderLayout.SOUTH);
         rectangleLabel.add(centerdPanelForButtons, BorderLayout.CENTER);
-
 
             /// --- BUTTON ACTIONS ---
 
@@ -203,7 +201,6 @@ public class MainMenu extends JFrame
 
         //add panel to frame
         this.add(mainMenuPanel);
-
 
         this.setVisible(true);
 
