@@ -45,14 +45,14 @@ public class tutorialScreen {
         backButton.setFocusPainted(false);
         backButton.setPreferredSize(new Dimension(200, 50));
 
-        // Add an action listener for the button
+        //add an action listener for the button
         backButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(imagePanel);
-                topFrame.dispose(); // Close the tutorial window
+                topFrame.dispose(); //close the tutorial window
                 
-                // Open the main menu screen
-                new MainMenu(); // Replace with your actual main menu class
+                //open the main menu screen
+                new MainMenu(); 
             }
         });
         
