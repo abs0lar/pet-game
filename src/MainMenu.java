@@ -177,6 +177,18 @@ public class MainMenu extends JFrame
 
         });
 
+        //load game button
+        loadGameButton.addActionListener(e -> {
+
+            //make a new instance of the parental controls class
+            new loadGameMenu();
+
+            //close the main menu
+            dispose();
+            System.out.println("switching to pet select");
+
+        });
+
         //tutorial button
         tutorialButton.addActionListener(e -> {
 
@@ -211,4 +223,5 @@ public class MainMenu extends JFrame
     }
 
 }
+
 
