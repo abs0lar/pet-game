@@ -49,26 +49,26 @@ public class loadGameMenu {
 
         save1.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                loadSave.loadGame("stats1.csv");
+                loadSave.loadGame("src/csvFiles/stats1.csv");
                 frame.dispose();
-                new gameScreen("stats1.csv"); 
+                new gameScreen("src/csvFiles/stats1.csv"); 
             }
         });
         
 
         save2.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                loadSave.loadGame("stats2.csv");
+                loadSave.loadGame("src/csvFiles/stats2.csv");
                 frame.dispose();
-                new gameScreen("stats2.csv"); 
+                new gameScreen("src/csvFiles/stats2.csv"); 
             }
         });
 
         save3.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                loadSave.loadGame("stats3.csv");
+                loadSave.loadGame("src/csvFiles/stats3.csv");
                 frame.dispose();
-                new gameScreen("stats3.csv"); 
+                new gameScreen("src/csvFiles/stats3.csv"); 
 
             }
         });
