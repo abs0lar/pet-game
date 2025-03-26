@@ -25,7 +25,7 @@ public class loadSave{
             }
 
             if (keys != null && values != null) {
-                for (int i = 0; i < 6; i++) {
+                for (int i = 0; i < 8; i++) {
                     petStats.put(keys[i], values[i]);
                 }
             }
@@ -38,7 +38,7 @@ public class loadSave{
 
     public static void saveGame(Pet pet, String filename) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
-            String[] keys = {"petName", "petFullness", "petSleepiness", "petHapiness", "playtime", "petSpecialStat", "petHealth"};
+            String[] keys = {"petName", "petFullness", "petSleep", "petHappiness", "petSpecialStat", "petHealth", "petImage", "petType"};
             StringBuilder header = new StringBuilder();
             for (String key : keys) {
                 header.append(key).append(",");
@@ -57,6 +57,8 @@ public class loadSave{
             //values.append(pet.getPlayTime()).append(",");
             values.append(pet.getSpecialStat()).append(",");
             values.append(pet.getHealth()).append(",");
+            values.append(pet.getSprite()).append(",");
+            values.append(pet.getType());
 
             writer.write(values.toString());
             writer.newLine();
@@ -65,5 +67,5 @@ public class loadSave{
             System.out.println("Error writing to file");
         }
     }
-    
+
 }
