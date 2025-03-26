@@ -21,7 +21,7 @@ public class Pet2 extends Pet {
      */
     public Pet2(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type) {
         // Create Pet2 based on set attributes
-        super(name, imgName, 100, 50, 130, 100, 80, 2);
+        super(name, imgName, 100, 50, 130, 100, 100, 2);
     }
 
     /**

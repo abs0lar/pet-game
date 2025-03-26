@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /**
  * The TutorialScreen class creates a tutorial screen for the PixelPal game.
@@ -21,7 +23,7 @@ public class tutorialScreen {
         JLabel tutorialTextLabel = new JLabel(tutorialText);
         tutorialTextLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        // Create a panel with a custom background drawing
+        //create a panel with a custom background drawing
         JPanel imagePanel = new JPanel() {
             /**
              * @param g the Graphics object used to draw the background image
@@ -34,7 +36,34 @@ public class tutorialScreen {
 
         //set the layout and add the tutorial text image
         imagePanel.setLayout(new BorderLayout());
+        imagePanel.add(Box.createVerticalStrut(10), BorderLayout.NORTH);
         imagePanel.add(tutorialTextLabel, BorderLayout.CENTER);
+
+        //create a "Back to Main Menu" button
+        JButton backButton = new JButton("Back to Main Menu");
+        backButton.setFont(new Font("Arial", Font.BOLD, 18));
+        backButton.setFocusPainted(false);
+        backButton.setPreferredSize(new Dimension(200, 50));
+
+        // Add an action listener for the button
+        backButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(imagePanel);
+                topFrame.dispose(); // Close the tutorial window
+                
+                // Open the main menu screen
+                new MainMenu(); // Replace with your actual main menu class
+            }
+        });
+        
+
+        //create a panel to hold the button and align it to the bottom right
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.setOpaque(false); // Transparent background
+        buttonPanel.add(backButton);
+
+        //add the button panel to the bottom of the image panel
+        imagePanel.add(buttonPanel, BorderLayout.SOUTH);
 
         //set up the JFrame
         JFrame frame = new JFrame("PixelPal - Tutorial");
