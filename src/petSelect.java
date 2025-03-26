@@ -108,8 +108,60 @@ public class petSelect extends JFrame
         //add it to the rectangle label
         this.rectangleLabel.add(panelForTop, BorderLayout.NORTH);
 
+        ImageIcon petIcon1 = this.redPet;
+        Image petImage1 = petIcon1.getImage();
+        Image scaledImage = petImage1.getScaledInstance(250, 250, Image.SCALE_SMOOTH);
+        ImageIcon newIcon = new ImageIcon(scaledImage);
+        JLabel petImage = new JLabel(newIcon);
+        petImage.setBounds(100, 300, 250, 250);
+        petSelectPanel.add(petImage);
+
+        JLabel petImageLabel1 = new JLabel(new ImageIcon(petImage1));
+        petImageLabel1.setBounds(100, 300, 250, 250);
+        petImageLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                dispose();
+                new gameScreen("stats1.csv");
+            }
+        });
+        petSelectPanel.add(petImageLabel1);
 
 
+        ImageIcon petIcon2 = this.bluePet;
+        Image petImage2 = petIcon2.getImage();
+        Image scaledImage2 = petImage2.getScaledInstance(250, 250, Image.SCALE_SMOOTH);
+        ImageIcon newIcon2 = new ImageIcon(scaledImage2);
+        JLabel petImag = new JLabel(newIcon2);
+        petImag.setBounds(450, 300, 250, 250);
+        petSelectPanel.add(petImag);
+
+        JLabel petImageLabel2 = new JLabel(new ImageIcon(petImage2));
+        petImageLabel2.setBounds(450, 300, 250, 250);
+        petImageLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                dispose();
+                new gameScreen("stats2.csv");
+            }
+        });
+        petSelectPanel.add(petImageLabel2);
+
+        ImageIcon petIcon3 = this.pinkPet;
+        Image petImage3 = petIcon3.getImage();
+        Image scaledImage3 = petImage3.getScaledInstance(250, 250, Image.SCALE_SMOOTH);
+        ImageIcon newIcon3 = new ImageIcon(scaledImage3);
+        JLabel petIma = new JLabel(newIcon3);
+        petIma.setBounds(800, 300, 250, 250);
+        petSelectPanel.add(petIma);
+
+        JLabel petImageLabel3 = new JLabel(new ImageIcon(petImage2));
+        petImageLabel3.setBounds(800, 300, 250, 250);
+        petImageLabel3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                dispose();
+                new gameScreen("stats3.csv");
+            }
+        });
+        petSelectPanel.add(petImageLabel3);
 
         // add all attributes to the main panel
         petSelectPanel.add(this.rectangleLabel, BorderLayout.CENTER);
@@ -119,6 +171,9 @@ public class petSelect extends JFrame
 
         this.setVisible(true);
 
+    }
+    public static void main(String[] args){
+        new petSelect();
     }
 
 }
