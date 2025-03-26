@@ -153,14 +153,16 @@ public class MainMenu extends JFrame
 
         //parental controls button
         pcButton.addActionListener(e -> {
-
-            //make a new instance of the parental controls class
-            new parentalControls();
-
-            //close the main menu
-            dispose();
-            System.out.println("switching to parental controls menu");
-
+            String presetPassword = "1234"; //hardcode password as 1234
+            String enteredPassword = JOptionPane.showInputDialog(null, "Enter Password:", "Parental Controls", JOptionPane.PLAIN_MESSAGE);
+            
+            //if entered password does not equal preset password then show error message, if it is correct open parental controls 
+            if (enteredPassword != null && enteredPassword.equals(presetPassword)) {
+                new parentalControls(); 
+                dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, "Incorrect password!", "Access Denied", JOptionPane.ERROR_MESSAGE);
+            }
         });
 
         //new game button
