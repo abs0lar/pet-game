@@ -1,9 +1,16 @@
 import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /**
  * @author Davit Najaryan
+ * @author Gabriel Rovis-Palmer
  * @date March 18, 2025
  * @description This class will implement the menu for pet selection
  */
@@ -33,12 +40,19 @@ public class petSelect extends JFrame
     private JButton blueButton;
     private JButton pinkButton;
 
+    private Pet redPetDefault;
+    private Pet bluePetDefault;
+    private Pet pinkPetDefault;
+
 
     /**
      * Constructor
      */
     public petSelect()
     {
+        redPetDefault = new Pet1("Sung Jinwoo", "images/petIcons/pet1/normal_Red.png", 100, 100, 100, 100, 100, 1);
+        bluePetDefault = new Pet2("Sung Jinwoo", "images/petIcons/pet2/normal_Blue.png", 100, 100, 100, 100, 100, 2);
+        pinkPetDefault = new Pet3("Sung Jinwoo", "images/petIcons/pet3/normal_Pink.png", 100, 100, 100, 100, 100, 3);
 
         //default setup for the window
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -119,10 +133,30 @@ public class petSelect extends JFrame
         JLabel petImageLabel1 = new JLabel(new ImageIcon(petImage1));
         petImageLabel1.setBounds(100, 300, 250, 250);
         petImageLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent e) {
-                dispose();
-                new gameScreen("src/csvFiles/stats1.csv");
+        public void mouseClicked(java.awt.event.MouseEvent e) {
+
+            String petName = JOptionPane.showInputDialog(this, "Enter a name for your new pet:");
+            if (petName == null || petName.trim().isEmpty()) {
+                petName = "Sung Jinwoo";
             }
+            redPetDefault.setName(petName);
+
+            if (isCSVEmpty("src/csvFiles/stats1.csv")){
+                loadSave.saveGame(redPetDefault, "src/csvFiles/stats1.csv");
+                new gameScreen("src/csvFiles/stats1.csv");
+                dispose();
+            } else if (!isCSVEmpty("src/csvFiles/stats1.csv") && isCSVEmpty("src/csvFiles/stats2.csv")){
+                loadSave.saveGame(redPetDefault, "src/csvFiles/stats2.csv");
+                new gameScreen("src/csvFiles/stats2.csv");
+                dispose();
+            } else if (!isCSVEmpty("src/csvFiles/stats1.csv") && !isCSVEmpty("src/csvFiles/stats2.csv") && isCSVEmpty("src/csvFiles/stats3.csv")){
+                loadSave.saveGame(redPetDefault, "src/csvFiles/stats3.csv");
+                new gameScreen("src/csvFiles/stats3.csv");
+                dispose();
+            } else{
+                JOptionPane.showMessageDialog(petSelectPanel, "All save files are currently used, either delete one or load an existing game.");
+            }
+        }
         });
         petSelectPanel.add(petImageLabel1);
 
@@ -138,10 +172,30 @@ public class petSelect extends JFrame
         JLabel petImageLabel2 = new JLabel(new ImageIcon(petImage2));
         petImageLabel2.setBounds(450, 300, 250, 250);
         petImageLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent e) {
-                dispose();
-                new gameScreen("src/csvFiles/stats2.csv");
+        public void mouseClicked(java.awt.event.MouseEvent e) {
+
+            String petName = JOptionPane.showInputDialog(this, "Enter a name for your new pet:");
+            if (petName == null || petName.trim().isEmpty()) {
+                petName = "Sung Jinwoo";
             }
+            bluePetDefault.setName(petName);
+
+            if (isCSVEmpty("src/csvFiles/stats1.csv")){
+                loadSave.saveGame(bluePetDefault, "src/csvFiles/stats1.csv");
+                new gameScreen("src/csvFiles/stats1.csv");
+                dispose();
+            } else if (!isCSVEmpty("src/csvFiles/stats1.csv") && isCSVEmpty("src/csvFiles/stats2.csv")){
+                loadSave.saveGame(bluePetDefault, "src/csvFiles/stats2.csv");
+                new gameScreen("src/csvFiles/stats2.csv");
+                dispose();
+            } else if (!isCSVEmpty("src/csvFiles/stats1.csv") && !isCSVEmpty("src/csvFiles/stats2.csv") && isCSVEmpty("src/csvFiles/stats3.csv")){
+                loadSave.saveGame(bluePetDefault, "src/csvFiles/stats3.csv");
+                new gameScreen("src/csvFiles/stats3.csv");
+                dispose();
+            } else{
+                JOptionPane.showMessageDialog(petSelectPanel, "All save files are currently used, either delete one or load an existing game.");
+            }
+        }
         });
         petSelectPanel.add(petImageLabel2);
 
@@ -153,24 +207,98 @@ public class petSelect extends JFrame
         petIma.setBounds(800, 300, 250, 250);
         petSelectPanel.add(petIma);
 
-        JLabel petImageLabel3 = new JLabel(new ImageIcon(petImage2));
+        JLabel petImageLabel3 = new JLabel(new ImageIcon(petImage3));
         petImageLabel3.setBounds(800, 300, 250, 250);
         petImageLabel3.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent e) {
-                dispose();
-                new gameScreen("src/csvFiles/stats3.csv");
+        public void mouseClicked(java.awt.event.MouseEvent e) {
+
+            String petName = JOptionPane.showInputDialog(this, "Enter a name for your new pet:");
+            if (petName == null || petName.trim().isEmpty()) {
+                petName = "Sung Jinwoo";
             }
+            pinkPetDefault.setName(petName);
+
+            if (isCSVEmpty("src/csvFiles/stats1.csv")){
+                loadSave.saveGame(pinkPetDefault, "src/csvFiles/stats1.csv");
+                new gameScreen("src/csvFiles/stats1.csv");
+                dispose();
+            } else if (!isCSVEmpty("src/csvFiles/stats1.csv") && isCSVEmpty("src/csvFiles/stats2.csv")){
+                loadSave.saveGame(pinkPetDefault, "src/csvFiles/stats2.csv");
+                new gameScreen("src/csvFiles/stats2.csv");
+                dispose();
+            } else if (!isCSVEmpty("src/csvFiles/stats1.csv") && !isCSVEmpty("src/csvFiles/stats2.csv") && isCSVEmpty("src/csvFiles/stats3.csv")){
+                loadSave.saveGame(pinkPetDefault, "src/csvFiles/stats3.csv");
+                new gameScreen("src/csvFiles/stats3.csv");
+                dispose();
+            } else{
+                JOptionPane.showMessageDialog(petSelectPanel, "All save files are currently used, either delete one or load an existing game.");
+            }
+        }
         });
         petSelectPanel.add(petImageLabel3);
 
+        JButton returnButton = new JButton("Return to Main Menu");
+        returnButton.setBounds(750, 720, 300, 60);
+        returnButton.setBackground(Color.GREEN);
+        returnButton.setForeground(Color.BLACK);
+        returnButton.setFont(new Font("Arial", Font.BOLD, 18));
+        petSelectPanel.add(returnButton);
+        
+    
+        JButton deleteButton = new JButton("Delete a Saved Game");
+        deleteButton.setBounds(750, 600, 300, 60);
+        deleteButton.setBackground(Color.GREEN);
+        deleteButton.setForeground(Color.BLACK);
+        deleteButton.setFont(new Font("Arial", Font.BOLD, 18));
+        petSelectPanel.add(deleteButton);
+    
+    
+        deleteButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String saveDeleteChoice = JOptionPane.showInputDialog(this, "Which save to delete 1,2, or 3:");
+                try {
+                    int choice = Integer.parseInt(saveDeleteChoice);
+        
+                    if (choice == 1 || choice == 2 || choice == 3) {
+                        clearCSVFile("src/csvFiles/stats" + choice + ".csv");
+                    } else {
+                        JOptionPane.showMessageDialog(petSelectPanel, "Please enter 1, 2, or 3.");
+                    }
+                } catch (NumberFormatException ex) {
+                }
+            }
+        });
+        
+        
+        returnButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+                new MainMenu(); 
+            }
+        });
+
         // add all attributes to the main panel
         petSelectPanel.add(this.rectangleLabel, BorderLayout.CENTER);
+    
 
         //add panel to frame
         this.add(petSelectPanel);
 
         this.setVisible(true);
 
+    }
+    public boolean isCSVEmpty(String fileName) {
+        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+            return br.readLine() == null;
+        } catch (IOException exception) {
+            return true;
+        }
+    }
+    public static void clearCSVFile(String fileName) {
+        try (FileWriter writer = new FileWriter(fileName)) {
+            writer.write(""); 
+        } catch (IOException e) {
+        }
     }
     public static void main(String[] args){
         new petSelect();
