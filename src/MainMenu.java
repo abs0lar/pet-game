@@ -42,7 +42,7 @@ public class MainMenu extends JFrame
     //constructor
     public MainMenu()
     {   
-        restrictions.loadSettings(); //load restrictions from file to make sure it is updated
+        //restrictions.loadSettings(); //load restrictions from file to make sure it is updated
 
         //default setup for the window
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
