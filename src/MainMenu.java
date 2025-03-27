@@ -90,7 +90,7 @@ public class MainMenu extends JFrame
         welcomeTextLabel.setBorder(new EmptyBorder(50, 0, 0, 0));
         bluePetLabel.setBorder(new EmptyBorder(50, 0, 0, 0));
         redPetLabel.setBorder(new EmptyBorder(60, 0, 0, 0));
-        pinkPetLabel.setBorder(new EmptyBorder(0, 0, 60, 900));
+        pinkPetLabel.setBorder(new EmptyBorder(0, 0, 50, 900));
 
             /// --- TOP PANEL ---
 
@@ -157,10 +157,12 @@ public class MainMenu extends JFrame
             String enteredPassword = JOptionPane.showInputDialog(null, "Enter Password:", "Parental Controls", JOptionPane.PLAIN_MESSAGE);
             
             //if entered password does not equal preset password then show error message, if it is correct open parental controls 
-            if (enteredPassword != null && enteredPassword.equals(presetPassword)) {
+            if (enteredPassword != null && enteredPassword.equals(presetPassword)) 
+            {
                 new parentalControls(); 
                 dispose();
-            } else {
+            } else 
+            {
                 JOptionPane.showMessageDialog(null, "Incorrect password!", "Access Denied", JOptionPane.ERROR_MESSAGE);
             }
         });
@@ -216,7 +218,7 @@ public class MainMenu extends JFrame
     private Component spacingForButtons()
     {
 
-        Component verticalSpacing = Box.createVerticalStrut(20);
+        Component verticalSpacing = Box.createVerticalStrut(10);
 
         return verticalSpacing;
     }
