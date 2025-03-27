@@ -2,11 +2,25 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 
-public class loadGameMenu {
+/**
+ * @author Gabriel Rovis-Palmer
+ * @date March 27, 2025
+ * @description This class will implement the option to load a game
+ */
 
+public class loadGameMenu extends JFrame {
 
+    /**
+     * Constructor
+     */
     public loadGameMenu() {
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setSize(1200, 900);  
+        this.setLocationRelativeTo(null);
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1200, 900);
@@ -49,32 +63,68 @@ public class loadGameMenu {
 
         save1.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                loadSave.loadGame("src/csvFiles/stats1.csv");
-                frame.dispose();
-                new gameScreen("src/csvFiles/stats1.csv"); 
+                if (isCSVEmpty("src/csvFiles/stats1.csv")){
+                    JOptionPane.showMessageDialog(frame, "Save file does not exist, chose another, or start new game.");
+                }else{
+                    loadSave.loadGame("src/csvFiles/stats1.csv");
+                    frame.dispose();
+                    new gameScreen("src/csvFiles/stats1.csv"); 
+                }
             }
         });
         
 
         save2.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                loadSave.loadGame("src/csvFiles/stats2.csv");
-                frame.dispose();
-                new gameScreen("src/csvFiles/stats2.csv"); 
+                if (isCSVEmpty("src/csvFiles/stats2.csv")){
+                    JOptionPane.showMessageDialog(frame, "Save file does not exist, chose another, or start new game.");
+                }else{
+                    loadSave.loadGame("src/csvFiles/stats2.csv");
+                    frame.dispose();
+                    new gameScreen("src/csvFiles/stats2.csv"); 
+                }
             }
         });
 
         save3.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                loadSave.loadGame("src/csvFiles/stats3.csv");
-                frame.dispose();
-                new gameScreen("src/csvFiles/stats3.csv"); 
-
+                if (isCSVEmpty("src/csvFiles/stats3.csv")){
+                    JOptionPane.showMessageDialog(frame, "Save file does not exist, chose another, or start new game.");
+                }else{
+                    loadSave.loadGame("src/csvFiles/stats3.csv");
+                    frame.dispose();
+                    new gameScreen("src/csvFiles/stats3.csv"); 
+                }
             }
         });
 
-        frame.add(mainPanel);
-        frame.setVisible(true);
+        JButton returnButton = new JButton("Return to Main Menu");
+        returnButton.setBounds(880, 720, 300, 60);
+        returnButton.setBackground(Color.GREEN);
+        returnButton.setForeground(Color.BLACK);
+        returnButton.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(returnButton);
+
+        returnButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                frame.dispose();
+                new MainMenu(); 
+            }
+        });
+
+        
+
+        this.add(mainPanel);
+        this.setLocationRelativeTo(null); 
+        this.setVisible(true); 
     }
+        public boolean isCSVEmpty(String fileName) {
+            try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+                return br.readLine() == null;
+            } catch (IOException exception) {
+                return true;
+            }
+        }
 }
+
 
