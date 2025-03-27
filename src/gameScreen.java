@@ -13,7 +13,6 @@ import java.awt.event.ActionListener;
 public class gameScreen extends JFrame {
     private String saveFileName;
     private ImageIcon background;
-    private ImageIcon petSprite;
 
     /**
      * Constructor
@@ -59,7 +58,6 @@ public class gameScreen extends JFrame {
         myPet.setSprite(petStats.get("petImage"));
         myPet.setType(Integer.parseInt(petStats.get("petType")));
 
-        this.petSprite = new ImageIcon(getClass().getResource(myPet.getSprite()));
 
 
         JFrame frame = new JFrame("PixelPals");
@@ -76,14 +74,16 @@ public class gameScreen extends JFrame {
             };
     
         mainPanel.setLayout(null);
+        
+        ImageIcon petSprite = new ImageIcon(myPet.getSprite());  
         Image originalImage = petSprite.getImage();
         Image scaledImage = originalImage.getScaledInstance(200, 200, Image.SCALE_SMOOTH);
         ImageIcon newIcon = new ImageIcon(scaledImage);
-        
+
         JLabel petImage = new JLabel(newIcon);
         petImage.setBounds(20, 30, 200, 200);
         mainPanel.add(petImage);
-        
+
         //Health Bar
         JLabel healthLabel = new JLabel("Health");
         healthLabel.setFont(new Font("Arial", Font.BOLD, 16));
