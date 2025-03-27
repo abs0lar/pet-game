@@ -12,7 +12,8 @@ import java.awt.event.ActionListener;
 
 public class gameScreen extends JFrame {
     private String saveFileName;
-
+    private ImageIcon background;
+    private ImageIcon petSprite;
 
     /**
      * Constructor
@@ -24,6 +25,8 @@ public class gameScreen extends JFrame {
         
         this.saveFileName = saveFileName;
         HashMap<String,String> petStats;
+
+        this.background = new ImageIcon(getClass().getResource("/images/bkg.png"));
 
         switch (saveFileName) {
             case "src/csvFiles/stats1.csv":
@@ -56,6 +59,9 @@ public class gameScreen extends JFrame {
         myPet.setSprite(petStats.get("petImage"));
         myPet.setType(Integer.parseInt(petStats.get("petType")));
 
+        this.petSprite = new ImageIcon(getClass().getResource(myPet.getSprite()));
+
+
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1200, 900);
@@ -65,14 +71,12 @@ public class gameScreen extends JFrame {
         JPanel mainPanel = new JPanel() {
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                ImageIcon background = new ImageIcon("images/bkg.png");
                 g.drawImage(background.getImage(), 0, 0, getWidth(), getHeight(), this);
             }
             };
     
         mainPanel.setLayout(null);
-        ImageIcon originalIcon = new ImageIcon(myPet.getSprite());
-        Image originalImage = originalIcon.getImage();
+        Image originalImage = petSprite.getImage();
         Image scaledImage = originalImage.getScaledInstance(200, 200, Image.SCALE_SMOOTH);
         ImageIcon newIcon = new ImageIcon(scaledImage);
         
