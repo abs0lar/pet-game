@@ -3,11 +3,23 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class SavesScreen {
+/**
+ * @author Gabriel Rovis-Palmer
+ * @date March 27, 2025
+ * @description This class will implement the saving function
+ */
+
+public class SavesScreen extends JFrame {
 
     private Pet pet;
 
+    /**
+     * Constructor
+     */
     public SavesScreen(Pet pet) {
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setSize(1200, 900);  
+        this.setLocationRelativeTo(null);
         this.pet = pet;
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -19,7 +31,7 @@ public class SavesScreen {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                ImageIcon background = new ImageIcon("bkg.png");
+                ImageIcon background = new ImageIcon("images/bkg.png");
                 g.drawImage(background.getImage(), 0, 0, getWidth(), getHeight(), this);
             }
         };
@@ -51,34 +63,36 @@ public class SavesScreen {
 
         save1.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                loadSave.saveGame(pet, "stats1.csv");
+                loadSave.saveGame(pet, "src/csvFiles/stats1.csv");
                 JOptionPane.showMessageDialog(frame, "Progress Saved to Save 1");
                 frame.dispose();
-                new gameScreen("stats1.csv"); 
+                new gameScreen("src/csvFiles/stats1.csv"); 
             }
         });
         
 
         save2.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                loadSave.saveGame(pet, "stats2.csv");
+                loadSave.saveGame(pet, "src/csvFiles/stats3.csv");
                 JOptionPane.showMessageDialog(frame, "Progress Saved to Save 2");
                 frame.dispose();
-                new gameScreen("stats2.csv"); 
+                new gameScreen("src/csvFiles/stats2.csv"); 
             }
         });
 
         save3.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                loadSave.saveGame(pet, "stats3.csv");
+                loadSave.saveGame(pet, "src/csvFiles/stats3.csv");
                 JOptionPane.showMessageDialog(frame, "Progress Saved to Save 3");
                 frame.dispose();
-                new gameScreen("stats3.csv"); 
+                new gameScreen("src/csvFiles/stats3.csv"); 
 
             }
         });
 
-        frame.add(mainPanel);
-        frame.setVisible(true);
+        this.add(mainPanel);
+        this.setLocationRelativeTo(null); 
+        this.setVisible(true); 
     }
 }
+
