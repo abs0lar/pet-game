@@ -129,14 +129,26 @@ public class parentalControls extends JFrame
 
             /// --- BUTTON ACTIONS ---
         
+        //back button logic
         backButton.addActionListener(e -> {
 
-            //make a new instance of the parental controls class
+            //make a new instance of the main menu
             new MainMenu();
 
-            //close the main menu
+            //close the parental controls
             dispose();
             System.out.println("switching to main menu");
+
+        });
+
+        //set restrictions button logic
+        setRestrictionsButton.addActionListener(e -> {
+
+            //make a new instance of the parental settings screen
+            new parentalRestrictScreen();
+
+            //close the parental controls
+            System.out.println("opening parental settings");
 
         });
 

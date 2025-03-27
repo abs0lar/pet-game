@@ -1,6 +1,7 @@
 import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
+import java.time.LocalTime;
 
 /**
  * @author Davit Najaryan
@@ -35,10 +36,13 @@ public class MainMenu extends JFrame
     private JButton tutorialButton;
     private JButton pcButton;
     private JButton exitGameButton;
+
+    private parentalRestrictions restrictions; 
     
     //constructor
     public MainMenu()
-    {
+    {   
+        restrictions.loadSettings(); //load restrictions from file to make sure it is updated
 
         //default setup for the window
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -153,11 +157,13 @@ public class MainMenu extends JFrame
 
         //parental controls button
         pcButton.addActionListener(e -> {
+            //make user input password whenever clicked 
             String presetPassword = "1234"; //hardcode password as 1234
-            String enteredPassword = JOptionPane.showInputDialog(null, "Enter Password:", "Parental Controls", JOptionPane.PLAIN_MESSAGE);
+            String enteredPassword = JOptionPane.showInputDialog(null, "Enter Password:", "Set Restrictions", JOptionPane.PLAIN_MESSAGE);
             
             //if entered password does not equal preset password then show error message, if it is correct open parental controls 
             if (enteredPassword != null && enteredPassword.equals(presetPassword)) {
+                System.out.println("switching to parental controls");
                 new parentalControls(); 
                 dispose();
             } else {
@@ -167,6 +173,8 @@ public class MainMenu extends JFrame
 
         //new game button
         newGameButton.addActionListener(e -> {
+            //get current time and compare with restriction time to see if they are able to play 
+            LocalTime currentTime = LocalTime.now(); 
 
             //make a new instance of the parental controls class
             new petSelect();
