@@ -5,8 +5,17 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
 
+/**
+ * @author Gabriel Rovis-Palmer
+ * @date March 27, 2025
+ * @description This class will implement the loading to and saving from csv files
+ */
+
 public class loadSave{
 
+    /**
+     * Constructor
+     */
     public static HashMap<String,String> loadGame(String filename){
         String seperater = ",";  
         HashMap<String, String> petStats = new HashMap<>();
@@ -30,7 +39,6 @@ public class loadSave{
                 }
             }
         } catch (IOException e) {
-            System.out.println("File Not Found");
         }
         return petStats;
     }
@@ -69,3 +77,4 @@ public class loadSave{
     }
 
 }
+
