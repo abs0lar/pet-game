@@ -2,7 +2,8 @@
  * Pet3 class represents a specific pet, "Ginjirotchi", with defined attributes.
  * This pet needs 6 hours of sleep, requires less food, and has lots of health.
  * 
- * Author: Elvis Thai
+ * @author  Elvis Thai
+ * @author Dorty Makaloni
  */
 public class Pet3 extends Pet {
 
@@ -29,31 +30,140 @@ public class Pet3 extends Pet {
      * Overfeeding will still reduce happiness.
      */
     public void feed() {
-        if (getFullness() < getMaxFullness()) {
-            setFullness(getFullness() + 10);  // Pet3 requires less food
-        } else {
-            setHappiness(getHappiness() - 5); // Overfeeding reduces happiness
+        if (isDead()){
+            System.out.println("The pet is dead. It cannot be fed.");
+            return;
+        } else if (isSleeping()) {
+            System.out.println("The pet is sleeping. It cannot be fed");
+            return;
+        } else if (isAngry()) {
+            System.out.println("The pet is too angry to eat!");
+            return;            
         }
+
+        if (getFullness() == getMaxFullness()){
+            System.out.println("The pet is full.");
+            setHappiness(getHappiness() - 5); // Overfeeding reduces happiness
+            return;
+        }
+
+        if (getFullness() + 10 > getMaxFullness())
+            setFullness(getMaxFullness());
+        else
+            setFullness(getFullness() + 10);
     }
 
     /**
      * Pet3-specific behavior for sleeping. Since Pet3 requires 6 hours of sleep, it has a moderate sleep behavior.
      */
     public void sleep() {
-        if (getSleep() < getMaxSleep()) {
-            setSleep(getSleep() + 20);
-            setFullness(getFullness() - 5); // sleeping makes the pet a bit hungrier
+        // if (getSleep() < getMaxSleep()) {
+        //     setSleep(getSleep() + 20);
+        //     setFullness(getFullness() - 5); // sleeping makes the pet a bit hungrier
+        // }
+        if (isDead()){
+            System.out.println("The pet is dead. It cannot sleep.");
+            return;
+        } else if (isAngry()) {
+            System.out.println("The pet is too angry to sleep!");
+            return;            
         }
+        
+        while (getSleep() + 20 < getMaxSleep())
+            setSleep(getSleep() + 20);
+
+        setSleep(getMaxSleep());
+
+        setFullness(getFullness() - 5); // sleeping makes the pet a bit hungrier
     }
 
     /**
-     * Plays with the pet, increasing happiness but decreasing sleep and fullness.
+     * Plays with the pet, increasing happiness.
      */
     public void play() {
-        if (getHappiness() < getMaxHappiness()) {
-            setHappiness(getHappiness() + 15);
-            setSleep(getSleep() - 10);
-            setFullness(getFullness() - 10);
+        if (isDead()){
+            System.out.println("The pet is dead. It cannot play.");
+            return;
+        } else if (isSleeping()) {
+            System.out.println("The pet is sleeping. It cannot play.");
+            return;
         }
+        
+        if (getHappiness() + 15 > getMaxHappiness())
+            setHappiness(getMaxHappiness());
+        else
+            setHappiness(getMaxHappiness() + 15);
     }
+
+    /**
+     * Gives a gift to the pet, increasing happiness.
+     */
+    public void giveGift() {
+        if (isDead()){
+            System.out.println("The pet is dead. It cannot receive gifts.");
+            return;
+        } else if (isSleeping()) {
+            System.out.println("The pet is sleeping. It cannot receive gifts.");
+            return;
+        }
+
+        System.out.println("");
+    }
+
+    /**
+     * Takes the pet to the vet, increasing health.
+     */
+    public void visitVet() {
+        if (isDead()){
+            System.out.println("The pet is dead. It cannot visit the vet.");
+            return;
+        } else if (isSleeping()) {
+            System.out.println("The pet is sleeping. It cannot visit the vet.");
+            return;
+        } else if (isAngry()) {
+            System.out.println("The pet is too angry to visit the vet!");
+            return;            
+        }
+
+        if (getHealth() + 30 > getMaxHealth()) {
+            setHealth(getMaxHealth());
+        }
+        else
+            setHealth(getHealth() + 30);
+    }
+
+    /**
+     * Exercises the pet, increasing health, but decreasing sleep and fullness.
+     */
+    public void exercise() {
+        if (isDead()){
+            System.out.println("The pet is dead. It cannot be fed.");
+            return;
+        } else if (isSleeping()) {
+            System.out.println("The pet is sleeping. It cannot be fed");
+            return;
+        } else if (isAngry()) {
+            System.out.println("The pet is too angry to eat!");
+            return;            
+        }
+
+        // Decrease sleep
+        if (getSleep() - 10 < 0)
+            setSleep(0);
+        else
+            setSleep(getSleep() - 10);
+
+        // Decrease fullness
+        if (getFullness() - 10 < 0)
+            setFullness(0);
+        else
+            setFullness(getFullness() - 10);
+        
+        // Increase health
+        if (getHealth() + 10 > getMaxHealth())
+            setHealth(getMaxHealth());
+        else
+            setHealth(getHealth() + 10);
+    }
+
 }
