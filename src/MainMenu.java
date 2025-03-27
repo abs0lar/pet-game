@@ -224,7 +224,7 @@ public class MainMenu extends JFrame
     private Component spacingForButtons()
     {
 
-        Component verticalSpacing = Box.createVerticalStrut(10);
+        Component verticalSpacing = Box.createVerticalStrut(20);
 
         return verticalSpacing;
     }
