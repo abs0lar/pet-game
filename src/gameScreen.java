@@ -4,26 +4,50 @@ import java.util.HashMap;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class gameScreen {
+/**
+ * @author Gabriel Rovis-Palmer
+ * @date March 27, 2025
+ * @description This class will implement the main screen for the game
+ */
+
+public class gameScreen extends JFrame {
     private String saveFileName;
 
+
+    /**
+     * Constructor
+     */
     public gameScreen(String saveFileName) {
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setSize(1200, 900);  
+        this.setLocationRelativeTo(null);
+        
         this.saveFileName = saveFileName;
         HashMap<String,String> petStats;
 
         switch (saveFileName) {
-            case "stats1.csv":
-                petStats = loadSave.loadGame("stats1.csv");
+            case "src/csvFiles/stats1.csv":
+                petStats = loadSave.loadGame("src/csvFiles/stats1.csv");
                 break;
-            case "stats2.csv":
-                petStats = loadSave.loadGame("stats2.csv");
+            case "src/csvFiles/stats2.csv":
+                petStats = loadSave.loadGame("src/csvFiles/stats2.csv");
                 break;
             default:
-                petStats = loadSave.loadGame("stats3.csv");
+                petStats = loadSave.loadGame("src/csvFiles/stats3.csv");
                 break;
 
         }
-        Pet myPet = new Pet1(petStats.get("petName"), petStats.get("petImage"), Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")), Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")), Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
+        int petType = Integer.parseInt(petStats.get("petType"));
+
+        Pet myPet;
+        if (petType == 1){
+            myPet = new Pet1(petStats.get("petName"), petStats.get("petImage"), Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")), Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")), Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
+        } else if(petType == 2){
+            myPet = new Pet2(petStats.get("petName"), petStats.get("petImage"), Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")), Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")), Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
+        } else{
+            myPet = new Pet3(petStats.get("petName"), petStats.get("petImage"), Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")), Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")), Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
+        }
+
         myPet.setFullness(Integer.parseInt(petStats.get("petFullness")));
         myPet.setHappiness(Integer.parseInt(petStats.get("petHappiness")));
         myPet.setHealth(Integer.parseInt(petStats.get("petHealth")));
@@ -53,7 +77,7 @@ public class gameScreen {
         ImageIcon newIcon = new ImageIcon(scaledImage);
         
         JLabel petImage = new JLabel(newIcon);
-        petImage.setBounds(30, 20, 200, 200);
+        petImage.setBounds(20, 30, 200, 200);
         mainPanel.add(petImage);
         
         //Health Bar
@@ -139,10 +163,7 @@ public class gameScreen {
             mainPanel.add(button);
             yPos += 100;
         }
-        frame.add(mainPanel);
-        frame.setVisible(true);
     
-
     JButton returnButton = new JButton("Return to Main Menu");
     returnButton.setBounds(880, 720, 300, 60);
     returnButton.setBackground(Color.GREEN);
@@ -172,12 +193,15 @@ public class gameScreen {
             new MainMenu(); 
         }
     });
+
+    this.add(mainPanel);
+    this.setLocationRelativeTo(null); 
+    this.setVisible(true); 
     }
 
 
     public static void main(String[] args) {
-        new gameScreen("stats1.csv");
+        new gameScreen("src/csvFiles/stats1.csv");
     }
 }
     
-
