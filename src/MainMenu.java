@@ -163,11 +163,10 @@ public class MainMenu extends JFrame
             
             //if entered password does not equal preset password then show error message, if it is correct open parental controls 
             if (enteredPassword != null && enteredPassword.equals(presetPassword)) {
-                System.out.println("switching to parental controls");}
-            if (enteredPassword != null && enteredPassword.equals(presetPassword)) {
+                System.out.println("switching to parental controls");
                 new parentalControls(); 
                 dispose();
-            } else {
+            }else{
                 JOptionPane.showMessageDialog(null, "Incorrect password!", "Access Denied", JOptionPane.ERROR_MESSAGE);
             }
         });
