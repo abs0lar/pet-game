@@ -10,7 +10,7 @@ import java.awt.event.ActionListener;
  */
 
 public class SavesScreen extends JFrame {
-
+    private ImageIcon background;
     private Pet pet;
 
     /**
@@ -26,12 +26,14 @@ public class SavesScreen extends JFrame {
         frame.setSize(1200, 900);
         frame.setLayout(new BorderLayout());
 
+        this.background = new ImageIcon(getClass().getResource("/images/bkg.png"));
+
+
         // Background Panel
         JPanel mainPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                ImageIcon background = new ImageIcon("images/bkg.png");
                 g.drawImage(background.getImage(), 0, 0, getWidth(), getHeight(), this);
             }
         };
