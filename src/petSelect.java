@@ -47,22 +47,6 @@ public class petSelect extends JFrame
 
     /**
      * Constructor to initialize ths pet select screen and its functionality.
-     * 
-     * @param rectangleIcon The rectangle border.
-     * @param petSelectText The text at the topo of the screen.
-     * @param bluePet The blue pet's sprite.
-     * @param redPet The red pet's sprite.
-     * @param pinkPet The pink pet's sprite.
-     * @param blueAttrivutesIcon The attributes list of the blue pet.
-     * @param redAttributesIcon The attributes list of the red pet.
-     * @param pinkAttributesIcon The attributes list of the pink pet.
-     * @param bottomTextLabel The text at the bottom.
-     * @param redButton The red pet's creation button.
-     * @param blueButton The blue pet's creation button.
-     * @param pinkButton The pink pet's creation button.
-     * @param redPetDefault The default stats of the red pet.
-     * @param bluePetDefault The default stats of the blue pet.
-     * @param pinkPetDefault The default stats of the pink pet.
      */
     public petSelect()
     {
