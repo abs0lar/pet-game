@@ -51,9 +51,9 @@ public class petSelect extends JFrame
     public petSelect()
     {
         //Initialize the default values of the 3 types of pets
-        redPetDefault = new Pet1("Sung Jinwoo", "images/petIcons/pet1/normal_Red.png", 100, 100, 100, 100, 100, 1);
-        bluePetDefault = new Pet2("Sung Jinwoo", "images/petIcons/pet2/normal_Blue.png", 100, 100, 100, 100, 100, 2);
-        pinkPetDefault = new Pet3("Sung Jinwoo", "images/petIcons/pet3/normal_Pink.png", 100, 100, 100, 100, 100, 3);
+        redPetDefault = new Pet1("Sung Jinwoo", "images/petIcons/pet1/normal_Red.png", 100, 100, 100, 100, 100, 1, 0);
+        bluePetDefault = new Pet2("Sung Jinwoo", "images/petIcons/pet2/normal_Blue.png", 100, 100, 100, 100, 100, 2, 0);
+        pinkPetDefault = new Pet3("Sung Jinwoo", "images/petIcons/pet3/normal_Pink.png", 100, 100, 100, 100, 100, 3, 0);
 
         //default setup for the window
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
