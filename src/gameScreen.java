@@ -19,11 +19,11 @@ public class gameScreen extends JFrame {
      */
     public gameScreen(String saveFileName) {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setSize(1200, 900);  
+        this.setSize(1200, 900);
         this.setLocationRelativeTo(null);
-        
+
         this.saveFileName = saveFileName;
-        HashMap<String,String> petStats;
+        HashMap<String, String> petStats;
 
         this.background = new ImageIcon(getClass().getResource("/images/bkg.png"));
 
@@ -42,12 +42,21 @@ public class gameScreen extends JFrame {
         int petType = Integer.parseInt(petStats.get("petType"));
 
         Pet myPet;
-        if (petType == 1){
-            myPet = new Pet1(petStats.get("petName"), petStats.get("petImage"), Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")), Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")), Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
-        } else if(petType == 2){
-            myPet = new Pet2(petStats.get("petName"), petStats.get("petImage"), Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")), Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")), Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
-        } else{
-            myPet = new Pet3(petStats.get("petName"), petStats.get("petImage"), Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")), Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")), Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
+        if (petType == 1) {
+            myPet = new Pet1(petStats.get("petName"), petStats.get("petImage"),
+                    Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")),
+                    Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")),
+                    Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
+        } else if (petType == 2) {
+            myPet = new Pet2(petStats.get("petName"), petStats.get("petImage"),
+                    Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")),
+                    Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")),
+                    Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
+        } else {
+            myPet = new Pet3(petStats.get("petName"), petStats.get("petImage"),
+                    Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")),
+                    Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")),
+                    Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")));
         }
 
         myPet.setFullness(Integer.parseInt(petStats.get("petFullness")));
@@ -58,24 +67,22 @@ public class gameScreen extends JFrame {
         myPet.setSprite(petStats.get("petImage"));
         myPet.setType(Integer.parseInt(petStats.get("petType")));
 
-
-
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1200, 900);
         frame.setLayout(new BorderLayout());
-        
-        //background
+
+        // background
         JPanel mainPanel = new JPanel() {
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 g.drawImage(background.getImage(), 0, 0, getWidth(), getHeight(), this);
             }
-            };
-    
+        };
+
         mainPanel.setLayout(null);
-        
-        ImageIcon petSprite = new ImageIcon(myPet.getSprite());  
+
+        ImageIcon petSprite = new ImageIcon(myPet.getSprite());
         Image originalImage = petSprite.getImage();
         Image scaledImage = originalImage.getScaledInstance(200, 200, Image.SCALE_SMOOTH);
         ImageIcon newIcon = new ImageIcon(scaledImage);
@@ -84,7 +91,7 @@ public class gameScreen extends JFrame {
         petImage.setBounds(20, 30, 200, 200);
         mainPanel.add(petImage);
 
-        //Health Bar
+        // Health Bar
         JLabel healthLabel = new JLabel("Health");
         healthLabel.setFont(new Font("Arial", Font.BOLD, 16));
         healthLabel.setBounds(1000, 20, 200, 60);
@@ -93,11 +100,11 @@ public class gameScreen extends JFrame {
         healthBar.setBounds(880, 70, 300, 60);
         healthBar.setForeground(Color.GREEN);
         healthBar.setBackground(Color.WHITE);
-        
+
         mainPanel.add(healthLabel);
         mainPanel.add(healthBar);
 
-        //Hunger Bar
+        // Hunger Bar
         JLabel hungerLabel = new JLabel("Fullness");
         hungerLabel.setFont(new Font("Arial", Font.BOLD, 20));
         hungerLabel.setBounds(1000, 280, 200, 60);
@@ -109,7 +116,7 @@ public class gameScreen extends JFrame {
         mainPanel.add(hungerLabel);
         mainPanel.add(hungerBar);
 
-        //Sleep Bar
+        // Sleep Bar
         JLabel sleepLabel = new JLabel("Sleep");
         sleepLabel.setFont(new Font("Arial", Font.BOLD, 20));
         sleepLabel.setBounds(1000, 150, 200, 60);
@@ -117,11 +124,11 @@ public class gameScreen extends JFrame {
         sleepBar.setValue(myPet.getSleep());
         sleepBar.setBounds(880, 200, 300, 60);
         sleepBar.setForeground(Color.BLUE);
-        sleepBar.setBackground(Color.WHITE); 
+        sleepBar.setBackground(Color.WHITE);
         mainPanel.add(sleepLabel);
         mainPanel.add(sleepBar);
 
-        //Happiness Bar
+        // Happiness Bar
         JLabel happinessLabel = new JLabel("Happiness");
         happinessLabel.setFont(new Font("Arial", Font.BOLD, 20));
         happinessLabel.setBounds(980, 410, 200, 60);
@@ -133,7 +140,7 @@ public class gameScreen extends JFrame {
         mainPanel.add(happinessLabel);
         mainPanel.add(happinessBar);
 
-        //Special Bar
+        // Special Bar
         JLabel specialLabel = new JLabel("Special Attribute");
         specialLabel.setFont(new Font("Arial", Font.BOLD, 20));
         specialLabel.setBounds(960, 540, 200, 60);
@@ -145,7 +152,7 @@ public class gameScreen extends JFrame {
         mainPanel.add(specialLabel);
         mainPanel.add(specialBar);
 
-        //Score and name
+        // Score and name
         JLabel scoreLabel = new JLabel("Score: 70");
         scoreLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
         scoreLabel.setBounds(90, 220, 100, 60);
@@ -156,56 +163,52 @@ public class gameScreen extends JFrame {
         petLabel.setBounds(70, 200, 300, 40);
         mainPanel.add(petLabel);
 
-        //buttons
-        String[] actions = {"Feed Pet", "Give Gift", "Put Pet to Sleep"};
+        // buttons
+        String[] actions = { "Feed Pet", "Give Gift", "Put Pet to Sleep" };
         int yPos = 400;
         for (String action : actions) {
             JButton button = new JButton(action);
             button.setBounds(30, yPos, 400, 80);
             button.setBackground(Color.GREEN);
-            button.setFont(new Font("Arial", Font.BOLD, 20)); 
+            button.setFont(new Font("Arial", Font.BOLD, 20));
             mainPanel.add(button);
             yPos += 100;
         }
-    
-    JButton returnButton = new JButton("Return to Main Menu");
-    returnButton.setBounds(880, 720, 300, 60);
-    returnButton.setBackground(Color.GREEN);
-    returnButton.setForeground(Color.BLACK);
-    returnButton.setFont(new Font("Arial", Font.BOLD, 18));
-    mainPanel.add(returnButton);
-    
 
-    JButton saveButton = new JButton("Save Game");
-    saveButton.setBounds(880, 790, 300, 60);
-    saveButton.setBackground(Color.GREEN);
-    saveButton.setForeground(Color.BLACK);
-    saveButton.setFont(new Font("Arial", Font.BOLD, 18));
-    mainPanel.add(saveButton);
+        JButton returnButton = new JButton("Return to Main Menu");
+        returnButton.setBounds(880, 720, 300, 60);
+        returnButton.setBackground(Color.GREEN);
+        returnButton.setForeground(Color.BLACK);
+        returnButton.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(returnButton);
 
+        JButton saveButton = new JButton("Save Game");
+        saveButton.setBounds(880, 790, 300, 60);
+        saveButton.setBackground(Color.GREEN);
+        saveButton.setForeground(Color.BLACK);
+        saveButton.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(saveButton);
 
-    saveButton.addActionListener(new ActionListener() {
-        public void actionPerformed(ActionEvent e) {
-            frame.dispose();
-            new SavesScreen(myPet); 
-        }
-    });
-    
-    returnButton.addActionListener(new ActionListener() {
-        public void actionPerformed(ActionEvent e) {
-            frame.dispose();
-            new MainMenu(); 
-        }
-    });
+        saveButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                frame.dispose();
+                new SavesScreen(myPet);
+            }
+        });
 
-    this.add(mainPanel);
-    this.setLocationRelativeTo(null); 
-    this.setVisible(true); 
+        returnButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+                new MainMenu();
+            }
+        });
+
+        this.add(mainPanel);
+        this.setLocationRelativeTo(null);
+        this.setVisible(true);
     }
-
 
     public static void main(String[] args) {
         new gameScreen("src/csvFiles/stats1.csv");
     }
 }
-    
