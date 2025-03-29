@@ -144,7 +144,7 @@ public class SavesScreen extends JFrame {
             public void actionPerformed(ActionEvent e) {
 
                 //load the current pet into save file 2
-                loadSave.saveGame(pet, "src/csvFiles/stats3.csv");
+                loadSave.saveGame(pet, "src/csvFiles/stats2.csv");
                 JOptionPane.showMessageDialog(frame, "Progress Saved to Save 2");
                 frame.dispose();
                 new gameScreen("src/csvFiles/stats2.csv"); 
