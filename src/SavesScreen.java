@@ -170,6 +170,7 @@ public class SavesScreen extends JFrame {
     }
 
     //method to determine if a csv is empty
+    //@return Boolean to determine id the CSV file is empty or not
     public static boolean isCSVEmpty(String fileName) {
         //create new buffered reader
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
@@ -179,8 +180,11 @@ public class SavesScreen extends JFrame {
             return true;
         }
     }
-
-    //method that looks through the csv file for the pet's name 
+ 
+    /*
+     * method that looks through the csv file for the pet's name
+     * @return The name of the pet saved in the save screen
+     */
     public static String findPetName(String fileName) {
         BufferedReader br = null;
         String petStats = null;
