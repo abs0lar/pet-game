@@ -3,7 +3,8 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * This class manages the parental control settings, including start time, end time, and restriction status.
+ * This class manages the parental control settings, including start time, end
+ * time, and restriction status.
  * It provides methods to set, save, and load the settings.
  * 
  * @author Elvis Thai
@@ -13,15 +14,15 @@ public class parentalRestrictions {
     private LocalTime startTime;
     private LocalTime endTime;
     private boolean isEnabled;
-    private static final String FILE_NAME = "saveFiles/parentalRestrictions.txt";
+    private static final String FILE_NAME = "src/csvFiles/parentalRestrictions.txt";
 
     /**
      * Default constructor initializing with default values.
      */
     public parentalRestrictions() {
-        this.startTime = LocalTime.of(15, 0); 
-        this.endTime = LocalTime.of(18, 0);    
-        this.isEnabled = false;              
+        this.startTime = LocalTime.of(15, 0);
+        this.endTime = LocalTime.of(18, 0);
+        this.isEnabled = false;
     }
 
     /**
@@ -38,10 +39,11 @@ public class parentalRestrictions {
     }
 
     /**
-     * Save the current settings (start time, end time, enabled status) to a text file.
+     * Save the current settings (start time, end time, enabled status) to a text
+     * file.
      */
     public void saveSettings() {
-        //try to write all the settings to our parental restrictions file 
+        //try to write all the settings to our parental restrictions file
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
             writer.write("startTime=" + formatLocalTime(startTime) + "\n");
             writer.write("endTime=" + formatLocalTime(endTime) + "\n");
@@ -75,14 +77,16 @@ public class parentalRestrictions {
     }
 
     /**
-     * Helper method to format LocalTime as HH:mm so it's always formatted when we save our file
+     * Helper method to format LocalTime as HH:mm so it's always formatted when we
+     * save our file
      */
     private String formatLocalTime(LocalTime time) {
         return time.format(DateTimeFormatter.ofPattern("HH:mm"));
     }
 
     /**
-     * Helper method to parse a string to LocalTime HH:mm so we can use when we load from our file 
+     * Helper method to parse a string to LocalTime HH:mm so we can use when we load
+     * from our file
      */
     private LocalTime parseLocalTime(String timeString) {
         return LocalTime.parse(timeString, DateTimeFormatter.ofPattern("HH:mm"));
