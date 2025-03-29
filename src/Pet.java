@@ -15,6 +15,8 @@ public abstract class Pet {
     private int specialStat;
     private int type;
 
+    private int score; //score for each pet 
+
     //maximum stats for the pets
     private final int maxHealth;   
     private final int maxSleep;   
@@ -41,6 +43,7 @@ public abstract class Pet {
      * @param type The type of pet (1, 2, or 3)
      */
     public Pet(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type) {
+        //initialize instance var depending on parameters 
         this.name = name;
         this.imgName = imgName;
         this.type = type;
@@ -49,12 +52,12 @@ public abstract class Pet {
         this.maxFullness = maxFullness;
         this.maxHappiness = maxHappiness;
         this.maxSpecialStat = maxSpecialStat;
-
         this.health = maxHealth;
         this.sleep = maxSleep;
         this.fullness = maxFullness;
         this.happiness = maxHappiness;
         this.specialStat = maxSpecialStat;
+        this.score = 0; //initialize score to zero since each pet will start with zero score 
     }
 
     //getter methods
@@ -66,6 +69,15 @@ public abstract class Pet {
      */
     public String getName() {
         return name;
+    }
+
+    /**
+     * Returns the score of the pet.
+     * 
+     * @return The score of the pet.
+     */
+    public int getScore() {
+        return score;
     }
 
     /**
@@ -186,6 +198,15 @@ public int getMaxSpecialStat() {
      */
     public void setName(String name) {
         this.name = name;
+    }
+
+     /**
+     * Sets the score of the pet.
+     * 
+     * @param score The new score of the pet.
+     */
+    public void setName(int score) {
+        this.score = score;
     }
 
     /**
