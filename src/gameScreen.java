@@ -273,7 +273,7 @@ public class gameScreen extends JFrame {
         // save button
         saveButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                frame.dispose();
+                dispose();
                 new SavesScreen(myPet);
             }
         });
@@ -289,13 +289,6 @@ public class gameScreen extends JFrame {
         this.add(mainPanel);
         this.setLocationRelativeTo(null);
         this.setVisible(true);
-        saveButton.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                dispose();
-                new SavesScreen(myPet);
-            }
-        });
-
         this.add(mainPanel);
         this.setLocationRelativeTo(null);
         this.setVisible(true);
