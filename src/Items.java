@@ -7,8 +7,10 @@ import java.util.Hashtable;
 public class Items {
     private final String[] foods = new String[5];
     private final String[] gifts = new String[5];
+    private final String[] meds = new String[3];
     private Hashtable<String, Integer> foodsTable;
-    private Hashtable<String, Integer> giftsTable; 
+    private Hashtable<String, Integer> giftsTable;
+    private Hashtable<String, Integer> medsTable;  
 
     /**
      * This constructor initialises and sets up the foods, gifts
@@ -27,8 +29,14 @@ public class Items {
         gifts[3] = "Chew Toy";
         gifts[4] = "Plush Toy";
 
+        meds[0] = "Simple Medicine";
+        meds[1] = "Average Medicine";
+        meds[2] = "Strong Medicine";
+
+
         foodsTable = new Hashtable<>();
         giftsTable = new Hashtable<>();
+        medsTable = new Hashtable<>();
 
         // The values are 5, 10, 15, 20 and 25
         for (int i = 0; i < 5; i++) {
@@ -36,6 +44,12 @@ public class Items {
             foodsTable.put(foods[i], val);
             giftsTable.put(gifts[i], val);
         }
+
+        medsTable.put(meds[0], 15);
+        medsTable.put(meds[1], 30);
+        medsTable.put(meds[2], 45);
+
+        
 
     }
 

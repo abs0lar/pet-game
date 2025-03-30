@@ -165,8 +165,21 @@ public class Pet1 extends Pet {
             setHealth(getHealth() + 10);
     }
 
-    
+    /**
+     * 
+     */
     public void giveMed(){
+        if (isDead()){
+            System.out.println("The pet is dead. It cannot take its medicine.");
+            return;
+        } else if (isSleeping()) {
+            System.out.println("The pet is sleeping. It cannot take its medicine.");
+            return;
+        } else if (isAngry()) {
+            System.out.println("The pet is too angry to take its medicine!");
+            return;            
+        }
+
         
     }
 
