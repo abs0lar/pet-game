@@ -241,8 +241,8 @@ public class gameScreen extends JFrame {
             }
         });
 
-        // buttons
-        String[] actions = { "Feed Pet", "Give Gift", "Put Pet to Sleep" };
+        // action buttons
+        String[] actions = { "Feed Pet", "Give Gift", "Put Pet to Sleep","Take to the Vet", "Play", "Exercise" , "Open Inventory"};
         int yPos = 400;
         for (String action : actions) {
             JButton button = new JButton(action);
@@ -255,7 +255,6 @@ public class gameScreen extends JFrame {
                 public void actionPerformed(ActionEvent e) {
                     // depending on the action/name of the button it will execute that block of code
                     if (action.equals("Feed Pet")) {
-
                         System.out.println("Feeding the pet...");
 
                     } else if (action.equals("Give Gift")) {
@@ -277,9 +276,8 @@ public class gameScreen extends JFrame {
                     }
                 }
             });
-            button.setFont(new Font("Arial", Font.BOLD, 20));
             mainPanel.add(button);
-            yPos += 100;
+            yPos += 70;
         }
 
         // adding stat decay logic so pet loses stats overtime
