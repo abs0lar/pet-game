@@ -7,6 +7,8 @@
  */
 public class Pet3 extends Pet {
 
+    private Items items;
+
     /**
      * Constructor to initialize Pet3 with specific attributes.
      * Pet3 has predefined stats for health, sleep, fullness, happiness, and special stat.
@@ -28,9 +30,9 @@ public class Pet3 extends Pet {
 
     /**
      * Pet3-specific behavior for feeding. Since Pet3 requires less food, it has different feeding behavior.
-     * Overfeeding will still reduce happiness.
+     * @param food
      */
-    public void feed() {
+    public void feed(String food) {
         if (isDead()){
             System.out.println("The pet is dead. It cannot be fed.");
             return;
@@ -48,10 +50,11 @@ public class Pet3 extends Pet {
             return;
         }
 
-        if (getFullness() + 10 > getMaxFullness())
+        if (getFullness() + items.getFoodValue(food) > getMaxFullness())
             setFullness(getMaxFullness());
         else
-            setFullness(getFullness() + 10);
+            setFullness(getFullness() + items.getFoodValue(food));
+       
     }
 
     /**
@@ -98,8 +101,9 @@ public class Pet3 extends Pet {
 
     /**
      * Gives a gift to the pet, increasing happiness.
+     * @param gift the gift given to the pet
      */
-    public void giveGift() {
+    public void giveGift(String gift) {
         if (isDead()){
             System.out.println("The pet is dead. It cannot receive gifts.");
             return;
@@ -107,8 +111,11 @@ public class Pet3 extends Pet {
             System.out.println("The pet is sleeping. It cannot receive gifts.");
             return;
         }
-
-        System.out.println("");
+        
+        if (getHappiness() + items.getGiftValue(gift) > getMaxHappiness())
+            setHappiness(getMaxHappiness());
+        else
+            setFullness(getHappiness() + items.getGiftValue(gift));
     }
 
     /**

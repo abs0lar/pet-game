@@ -7,6 +7,8 @@
  */
 public class Pet2 extends Pet {
 
+    private Items items;
+
     /**
      * Constructor to initialize Pet2 with specific attributes.
      * Pet2 has predefined stats for health, sleep, fullness, happiness, and special stat.
@@ -28,8 +30,9 @@ public class Pet2 extends Pet {
 
     /**
      * Pet2-specific behavior for feeding. Since Pet2 requires lots of food, overfeeding will cause a decrease in happiness.
+     * @param food
      */
-    public void feed() {
+    public void feed(String food) {
         if (isDead()){
             System.out.println("The pet is dead. It cannot be fed.");
             return;
@@ -47,10 +50,11 @@ public class Pet2 extends Pet {
             return;
         }
 
-        if (getFullness() + 15 > getMaxFullness())
+        if (getFullness() + items.getFoodValue(food) > getMaxFullness())
             setFullness(getMaxFullness());
         else
-            setFullness(getFullness() + 15);
+            setFullness(getFullness() + items.getFoodValue(food));
+       
     }
 
     /**
@@ -93,8 +97,9 @@ public class Pet2 extends Pet {
 
     /**
      * Gives a gift to the pet, increasing happiness.
+     * @param gift
      */
-    public void giveGift() {
+    public void giveGift(String gift) {
         if (isDead()){
             System.out.println("The pet is dead. It cannot receive gifts.");
             return;
@@ -102,8 +107,11 @@ public class Pet2 extends Pet {
             System.out.println("The pet is sleeping. It cannot receive gifts.");
             return;
         }
-
-        System.out.println("");
+        
+        if (getHappiness() + items.getGiftValue(gift) > getMaxHappiness())
+            setHappiness(getMaxHappiness());
+        else
+            setFullness(getHappiness() + items.getGiftValue(gift));
     }
 
     /**
@@ -162,4 +170,26 @@ public class Pet2 extends Pet {
             setHealth(getHealth() + 10);
     }
 
+    /**
+     * Gives this pet its insulin for diabetes,
+     * which increases its special stat
+     * @param insulin
+     */
+    public void giveInsulin(String insulin) {
+        if (isDead()){
+            System.out.println("The pet is dead. It cannot take its insulin.");
+            return;
+        } else if (isSleeping()) {
+            System.out.println("The pet is sleeping. It cannot take its insulin.");
+            return;
+        } else if (isAngry()) {
+            System.out.println("The pet is too angry to take its insulin!");
+            return;            
+        }
+
+        if (getSpecialStat() + items.getInsulinValue(insulin) > getMaxSpecialStat())
+            setSpecialStat(getMaxSpecialStat());
+        else
+            setSpecialStat(getSpecialStat() + items.getInsulinValue(insulin));
+    }
 }

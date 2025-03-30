@@ -10,6 +10,8 @@
  */
 public class Pet1 extends Pet {
 
+    private Items items;
+
     /**
      * Creates a new instance of Pet1 with predefined attributes.
      *
@@ -30,8 +32,9 @@ public class Pet1 extends Pet {
 
     /**
      * Feeds the pet, increasing fullness but decreasing happiness if overfed.
+     * @param food
      */
-    public void feed() {
+    public void feed(String food) {
         if (isDead()){
             System.out.println("The pet is dead. It cannot be fed.");
             return;
@@ -49,10 +52,10 @@ public class Pet1 extends Pet {
             return;
         }
 
-        if (getFullness() + 10 > getMaxFullness())
+        if (getFullness() + items.getFoodValue(food) > getMaxFullness())
             setFullness(getMaxFullness());
         else
-            setFullness(getFullness() + 10);
+            setFullness(getFullness() + items.getFoodValue(food));
        
     }
 
@@ -96,8 +99,9 @@ public class Pet1 extends Pet {
 
     /**
      * Gives a gift to the pet, increasing happiness.
+     * @param gift
      */
-    public void giveGift() {
+    public void giveGift(String gift) {
         if (isDead()){
             System.out.println("The pet is dead. It cannot receive gifts.");
             return;
@@ -105,8 +109,11 @@ public class Pet1 extends Pet {
             System.out.println("The pet is sleeping. It cannot receive gifts.");
             return;
         }
-
-        System.out.println("");
+        
+        if (getHappiness() + items.getGiftValue(gift) > getMaxHappiness())
+            setHappiness(getMaxHappiness());
+        else
+            setFullness(getHappiness() + items.getGiftValue(gift));
     }
 
     /**
@@ -166,9 +173,11 @@ public class Pet1 extends Pet {
     }
 
     /**
-     * 
+     * Gives this pet its medicine for schizophrenia,
+     * which increases its special stat
+     * @param med
      */
-    public void giveMed(){
+    public void giveMed(String med){
         if (isDead()){
             System.out.println("The pet is dead. It cannot take its medicine.");
             return;
@@ -180,6 +189,10 @@ public class Pet1 extends Pet {
             return;            
         }
 
+        if (getSpecialStat() + items.getMedValue(med) > getMaxSpecialStat())
+            setSpecialStat(getMaxSpecialStat());
+        else
+            setSpecialStat(getSpecialStat() + items.getMedValue(med));
         
     }
 
