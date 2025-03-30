@@ -42,7 +42,7 @@ public abstract class Pet {
      * @param maxSpecialStat The maximum effect the pet's special stat can have
      * @param type The type of pet (1, 2, or 3)
      */
-    public Pet(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type) {
+    public Pet(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type, int score) {
         //initialize instance var depending on parameters 
         this.name = name;
         this.imgName = imgName;
@@ -275,6 +275,15 @@ public int getMaxSpecialStat() {
      */
     public void setType(int type) {
         this.type = type;
+    }
+
+        /**
+     * Sets the score of the pet.
+     * 
+     * @param score The score of the pet.
+     */
+    public void setScore(int score) {
+        this.score = score;
     }
 
     /**

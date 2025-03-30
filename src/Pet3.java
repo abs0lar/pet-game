@@ -19,10 +19,11 @@ public class Pet3 extends Pet {
      * @param maxHappiness The maximum happiness the pet can have.
      * @param maxSpecialStat The maximum special stat the pet can have.
      * @param type The type of pet (1, 2, or 3)
+     * @param score the score of the game
      */
-    public Pet3(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type) {
+    public Pet3(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type, int score) {
         //constructor for pet 3 based on its attributes
-        super(name, imgName, 130, 80, 70, 100, 100, 3);  
+        super(name, imgName, 130, 80, 70, 100, 100, 3, 0);  
     }
 
     /**

@@ -19,10 +19,11 @@ public class Pet2 extends Pet {
      * @param maxHappiness The maximum happiness the pet can have.
      * @param maxSpecialStat The maximum special stat the pet can have.
      * @param type The type of pet (1, 2, or 3)
+     * @param score The score of the game
      */
-    public Pet2(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type) {
+    public Pet2(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type, int score) {
         // Create Pet2 based on set attributes
-        super(name, imgName, 100, 50, 130, 100, 80, 2);
+        super(name, imgName, 100, 50, 130, 100, 80, 2, 0);
     }
 
     /**
