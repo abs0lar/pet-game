@@ -282,7 +282,7 @@ public class gameScreen extends JFrame {
         }
 
         // adding stat decay logic so pet loses stats overtime
-        Timer petStatDecay = new Timer(6000, new ActionListener() {
+        Timer petStatDecay = new Timer(60000, new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 // every 60 seconds the pet will lose these stats
                 myPet.setFullness(Math.max(0, myPet.getFullness() - 5));
