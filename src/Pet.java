@@ -284,7 +284,6 @@ public int getMaxSpecialStat() {
      */
     public void updateState() {
         isHungry = fullness < (maxFullness / 4);
-        isSleeping = sleep < (maxSleep / 4);
         isAngry = happiness < (maxHappiness / 4);
         isDead = health <= 0 || fullness == 0 || sleep == 0;
     }

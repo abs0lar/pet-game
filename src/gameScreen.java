@@ -171,6 +171,26 @@ public class gameScreen extends JFrame {
             button.setBounds(30, yPos, 400, 80);
             button.setBackground(Color.GREEN);
             button.setFont(new Font("Arial", Font.BOLD, 20));
+
+            //adding functionality  
+            button.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent e) {
+                    //depending on the action/name of the button it will execute that block of code 
+                    if (action.equals("Feed Pet")) {
+                        
+                        System.out.println("Feeding the pet...");
+
+                    } else if (action.equals("Give Gift")) {
+                        
+                        System.out.println("Giving a gift...");
+
+                    } else if (action.equals("Put Pet to Sleep")) {
+                        
+                        System.out.println("Putting the pet to sleep...");
+                    }
+                }
+            });
+
             mainPanel.add(button);
             yPos += 100;
         }
@@ -189,6 +209,7 @@ public class gameScreen extends JFrame {
         saveButton.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(saveButton);
 
+        //save button
         saveButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 frame.dispose();
@@ -196,6 +217,7 @@ public class gameScreen extends JFrame {
             }
         });
 
+        //return button
         returnButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 dispose();
