@@ -60,26 +60,6 @@ public class Pet1 extends Pet {
     }
 
     /**
-     * Puts the pet to sleep, restoring sleep but reducing hunger.
-     */
-    public void sleep() {
-        if (isDead()){
-            System.out.println("The pet is dead. It cannot sleep.");
-            return;
-        } else if (isAngry()) {
-            System.out.println("The pet is too angry to sleep!");
-            return;            
-        }
-
-        while (getSleep() + 15 < getMaxSleep())
-            setSleep(getSleep() + 15);
-    
-        setSleep(getMaxSleep());
-
-        setFullness(getFullness() - 5); // sleeping makes the pet a bit hungrier
-    }
-
-    /**
      * Plays with the pet, increasing happiness but decreasing sleep and fullness.
      */
     public void play() {

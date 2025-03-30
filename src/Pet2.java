@@ -58,26 +58,6 @@ public class Pet2 extends Pet {
     }
 
     /**
-     * Pet2-specific behavior for sleeping. Since Pet2 only needs 4 hours of sleep, it has different sleep behavior.
-     */
-    public void sleep() {
-        if (isDead()){
-            System.out.println("The pet is dead. It cannot sleep.");
-            return;
-        } else if (isAngry()) {
-            System.out.println("The pet is too angry to sleep!");
-            return;            
-        }
-        
-        while (getSleep() + 25 < getMaxSleep())
-            setSleep(getSleep() + 25);
-    
-        setSleep(getMaxSleep());
-
-        setFullness(getFullness() - 5); // sleeping makes the pet a bit hungrier
-    }
-
-    /**
      * Plays with the pet, increasing happiness but decreasing sleep and fullness.
      */
     public void play() {

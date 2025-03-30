@@ -1,49 +1,51 @@
 /**
- * Abstract class representing a pet with basic attributes like health, sleep, fullness, and happiness.
+ * Abstract class representing a pet with basic attributes like health, sleep,
+ * fullness, and happiness.
  * This class serves as a base for specific pet types.
  * 
  * Author: Elvis Thai
  */
 public abstract class Pet {
-    //basic pet attributes
+    // basic pet attributes
     private String name;
     private String imgName;
-    private int health;       
-    private int sleep;         
-    private int fullness;       
+    private int health;
+    private int sleep;
+    private int fullness;
     private int happiness;
     private int specialStat;
     private int type;
 
-    private int score; //score for each pet 
+    private int score; // score for each pet
 
-    //maximum stats for the pets
-    private final int maxHealth;   
-    private final int maxSleep;   
-    private final int maxFullness; 
+    // maximum stats for the pets
+    private final int maxHealth;
+    private final int maxSleep;
+    private final int maxFullness;
     private final int maxHappiness;
     private final int maxSpecialStat;
 
-    //different states a pet can be in
-    private boolean isDead = false;  
-    private boolean isSleeping = false; 
-    private boolean isHungry = false; 
-    private boolean isAngry = false;   
+    // different states a pet can be in
+    private boolean isDead = false;
+    private boolean isSleeping = false;
+    private boolean isHungry = false;
+    private boolean isAngry = false;
 
     /**
      * Constructor to initialize a pet with a name and maximum stats.
      * 
-     * @param name The name of the pet.
-     * @param imgName The name of the png file to load.
-     * @param maxHealth The maximum health the pet can have.
-     * @param maxSleep The maximum sleep the pet can have.
-     * @param maxFullness The maximum fullness the pet can have.
-     * @param maxHappiness The maximum happiness the pet can have.
+     * @param name           The name of the pet.
+     * @param imgName        The name of the png file to load.
+     * @param maxHealth      The maximum health the pet can have.
+     * @param maxSleep       The maximum sleep the pet can have.
+     * @param maxFullness    The maximum fullness the pet can have.
+     * @param maxHappiness   The maximum happiness the pet can have.
      * @param maxSpecialStat The maximum effect the pet's special stat can have
-     * @param type The type of pet (1, 2, or 3)
+     * @param type           The type of pet (1, 2, or 3)
      */
-    public Pet(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type, int score) {
-        //initialize instance var depending on parameters 
+    public Pet(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness,
+            int maxSpecialStat, int type, int score) {
+        // initialize instance var depending on parameters
         this.name = name;
         this.imgName = imgName;
         this.type = type;
@@ -57,10 +59,10 @@ public abstract class Pet {
         this.fullness = maxFullness;
         this.happiness = maxHappiness;
         this.specialStat = maxSpecialStat;
-        this.score = 0; //initialize score to zero since each pet will start with zero score 
+        this.score = 0; // initialize score to zero since each pet will start with zero score
     }
 
-    //getter methods
+    // getter methods
 
     /**
      * Returns the name of the pet.
@@ -98,7 +100,6 @@ public abstract class Pet {
         return health;
     }
 
-
     /**
      * Returns the current status of the pet's special stat (if applicable).
      * 
@@ -122,7 +123,7 @@ public abstract class Pet {
      * 
      * @return The fullness of the pet.
      */
-    public int getFullness(){
+    public int getFullness() {
         return fullness;
     }
 
@@ -131,7 +132,7 @@ public abstract class Pet {
      * 
      * @return The sleep of the pet.
      */
-    public int getSleep(){
+    public int getSleep() {
         return sleep;
     }
 
@@ -140,56 +141,56 @@ public abstract class Pet {
      * 
      * @return The type of the pet.
      */
-    public int getType(){
+    public int getType() {
         return type;
     }
 
     /**
- * Returns the maximum health of the pet.
- * 
- * @return The maximum health of the pet.
- */
-public int getMaxHealth() {
-    return maxHealth;
-}
+     * Returns the maximum health of the pet.
+     * 
+     * @return The maximum health of the pet.
+     */
+    public int getMaxHealth() {
+        return maxHealth;
+    }
 
-/**
- * Returns the maximum sleep of the pet.
- * 
- * @return The maximum sleep of the pet.
- */
-public int getMaxSleep() {
-    return maxSleep;
-}
+    /**
+     * Returns the maximum sleep of the pet.
+     * 
+     * @return The maximum sleep of the pet.
+     */
+    public int getMaxSleep() {
+        return maxSleep;
+    }
 
-/**
- * Returns the maximum fullness of the pet.
- * 
- * @return The maximum fullness of the pet.
- */
-public int getMaxFullness() {
-    return maxFullness;
-}
+    /**
+     * Returns the maximum fullness of the pet.
+     * 
+     * @return The maximum fullness of the pet.
+     */
+    public int getMaxFullness() {
+        return maxFullness;
+    }
 
-/**
- * Returns the maximum happiness of the pet.
- * 
- * @return The maximum happiness of the pet.
- */
-public int getMaxHappiness() {
-    return maxHappiness;
-}
+    /**
+     * Returns the maximum happiness of the pet.
+     * 
+     * @return The maximum happiness of the pet.
+     */
+    public int getMaxHappiness() {
+        return maxHappiness;
+    }
 
-/**
- * Returns the maximum special stat of the pet.
- * 
- * @return The maximum special stat of the pet.
- */
-public int getMaxSpecialStat() {
-    return maxSpecialStat;
-}
+    /**
+     * Returns the maximum special stat of the pet.
+     * 
+     * @return The maximum special stat of the pet.
+     */
+    public int getMaxSpecialStat() {
+        return maxSpecialStat;
+    }
 
-    //setter methods
+    // setter methods
 
     /**
      * Sets the name of the pet.
@@ -200,7 +201,7 @@ public int getMaxSpecialStat() {
         this.name = name;
     }
 
-     /**
+    /**
      * Sets the score of the pet.
      * 
      * @param score The new score of the pet.
@@ -277,7 +278,7 @@ public int getMaxSpecialStat() {
         this.type = type;
     }
 
-        /**
+    /**
      * Sets the score of the pet.
      * 
      * @param score The score of the pet.
@@ -292,9 +293,37 @@ public int getMaxSpecialStat() {
      * The state flags are updated accordingly.
      */
     public void updateState() {
-        isHungry = fullness < (maxFullness / 4);
-        isAngry = happiness < (maxHappiness / 4);
-        isDead = health <= 0 || fullness == 0 || sleep == 0;
+        // update health
+        if (health <= 0) {
+            isDead = true;
+        } else {
+            isDead = false; // If health > 0, pet is not dead
+        }
+
+        // update sleep
+        if (sleep == 0) {
+            health -= 10; // health penalty if sleep reaches zero
+            isSleeping = true;
+        } else {
+            isSleeping = false;
+        }
+
+        // update fullness
+        if (fullness == 0) {
+            isHungry = true;
+            // reduce happiness and health if hungry
+            happiness -= 5;
+            health -= 5;
+        } else {
+            isHungry = false;
+        }
+
+        // update happiness
+        if (happiness == 0) {
+            isAngry = true;
+        } else {
+            isAngry = false;
+        }
     }
 
     /**

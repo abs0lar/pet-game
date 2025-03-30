@@ -245,16 +245,80 @@ public class gameScreen extends JFrame {
                         System.out.println("Giving a gift...");
 
                     } else if (action.equals("Put Pet to Sleep")) {
-
-                        System.out.println("Putting the pet to sleep...");
+                        // if dead or sleeping tell user
+                        if (myPet.isDead()) {
+                            System.out.println("The pet is dead. It cannot sleep.");
+                            return;
+                        } else if (myPet.isAngry()) {
+                            System.out.println("The pet is too angry to sleep!");
+                            return;
+                        }
+                        // otherwise start adding sleep points
+                        System.out.println("Putting the pet to sleep...!");
+                        // start a new thread to handle the sleep process
+                        new Thread(() -> {
+                            while (myPet.getSleep() < myPet.getMaxSleep()) {
+                                myPet.setSleep(myPet.getSleep() + 2);
+                                try {
+                                    Thread.sleep(1000); // Add delay for points to be added
+                                } catch (InterruptedException z) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                // Update UI in the Event Dispatch Thread (EDT)
+                                SwingUtilities.invokeLater(() -> {
+                                    // Update the sleep bar
+                                    sleepBar.setValue(myPet.getSleep());
+                                });
+                            }
+                        }).start();
                     }
                 }
             });
-
             button.setFont(new Font("Arial", Font.BOLD, 20));
             mainPanel.add(button);
             yPos += 100;
         }
+
+        // adding stat decay logic so pet loses stats overtime
+        Timer petStatDecay = new Timer(1000, new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // every 60 seconds the pet will lose these stats
+                myPet.setFullness(Math.max(0, myPet.getFullness() - 5));
+                myPet.setSleep(Math.max(0, myPet.getSleep() - 3));
+                myPet.setHappiness(Math.max(0, myPet.getHappiness() - 2));
+
+                // update the bars and the state of the pet
+                hungerBar.setValue(myPet.getFullness());
+                sleepBar.setValue(myPet.getSleep());
+                happinessBar.setValue(myPet.getHappiness());
+                myPet.updateState();
+
+                // change icon based on precedence order depending on state of the pet
+                if (myPet.isDead()) {
+                    petSpriteLabel.setIcon(
+                            myPet.getType() == 1 ? redPetDead : (myPet.getType() == 2 ? bluePetDead : pinkPetDead));
+                } else if (myPet.isSleeping()) {
+                    petSpriteLabel.setIcon(
+                            myPet.getType() == 1 ? redPetSleeping
+                                    : (myPet.getType() == 2 ? bluePetSleeping : pinkPetSleeping));
+                } else if (myPet.isAngry()) {
+                    petSpriteLabel.setIcon(
+                            myPet.getType() == 1 ? redPetAngry : (myPet.getType() == 2 ? bluePetAngry : pinkPetAngry));
+                } else if (myPet.isHungry()) {
+                    petSpriteLabel.setIcon(
+                            myPet.getType() == 1 ? redPetHungry
+                                    : (myPet.getType() == 2 ? bluePetHungry : pinkPetHungry));
+                } else {
+                    // if none of stats are zero set icon to normal
+                    petSpriteLabel.setIcon(
+                            myPet.getType() == 1 ? redPetNormal
+                                    : (myPet.getType() == 2 ? bluePetNormal : pinkPetNormal));
+                }
+
+                // logic for notifying user WHEN STAT DROPS BELOW 25%
+            }
+        });
+        petStatDecay.start(); // start stat decay
 
         JButton returnButton = new JButton("Return to Main Menu");
         returnButton.setBounds(880, 720, 300, 60);
