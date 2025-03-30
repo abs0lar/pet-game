@@ -271,6 +271,8 @@ public class gameScreen extends JFrame {
                                 });
                             }
                         }).start();
+                        System.out.println("The pet is now awake and at full sleep!");
+                        updatePetImage(myPet);
                     }
                 }
             });
@@ -280,7 +282,7 @@ public class gameScreen extends JFrame {
         }
 
         // adding stat decay logic so pet loses stats overtime
-        Timer petStatDecay = new Timer(1000, new ActionListener() {
+        Timer petStatDecay = new Timer(6000, new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 // every 60 seconds the pet will lose these stats
                 myPet.setFullness(Math.max(0, myPet.getFullness() - 5));
@@ -291,29 +293,7 @@ public class gameScreen extends JFrame {
                 hungerBar.setValue(myPet.getFullness());
                 sleepBar.setValue(myPet.getSleep());
                 happinessBar.setValue(myPet.getHappiness());
-                myPet.updateState();
-
-                // change icon based on precedence order depending on state of the pet
-                if (myPet.isDead()) {
-                    petSpriteLabel.setIcon(
-                            myPet.getType() == 1 ? redPetDead : (myPet.getType() == 2 ? bluePetDead : pinkPetDead));
-                } else if (myPet.isSleeping()) {
-                    petSpriteLabel.setIcon(
-                            myPet.getType() == 1 ? redPetSleeping
-                                    : (myPet.getType() == 2 ? bluePetSleeping : pinkPetSleeping));
-                } else if (myPet.isAngry()) {
-                    petSpriteLabel.setIcon(
-                            myPet.getType() == 1 ? redPetAngry : (myPet.getType() == 2 ? bluePetAngry : pinkPetAngry));
-                } else if (myPet.isHungry()) {
-                    petSpriteLabel.setIcon(
-                            myPet.getType() == 1 ? redPetHungry
-                                    : (myPet.getType() == 2 ? bluePetHungry : pinkPetHungry));
-                } else {
-                    // if none of stats are zero set icon to normal
-                    petSpriteLabel.setIcon(
-                            myPet.getType() == 1 ? redPetNormal
-                                    : (myPet.getType() == 2 ? bluePetNormal : pinkPetNormal));
-                }
+                updatePetImage(myPet);
 
                 // logic for notifying user WHEN STAT DROPS BELOW 25%
             }
@@ -356,6 +336,28 @@ public class gameScreen extends JFrame {
         this.add(mainPanel);
         this.setLocationRelativeTo(null);
         this.setVisible(true);
+    }
+
+    // method to update pet icon and state
+    public void updatePetImage(Pet myPet) {
+        myPet.updateState();
+        if (myPet.isDead()) {
+            petSpriteLabel
+                    .setIcon(myPet.getType() == 1 ? redPetDead : (myPet.getType() == 2 ? bluePetDead : pinkPetDead));
+        } else if (myPet.isSleeping()) {
+            petSpriteLabel.setIcon(myPet.getType() == 1 ? redPetSleeping
+                    : (myPet.getType() == 2 ? bluePetSleeping : pinkPetSleeping));
+        } else if (myPet.isAngry()) {
+            petSpriteLabel
+                    .setIcon(myPet.getType() == 1 ? redPetAngry : (myPet.getType() == 2 ? bluePetAngry : pinkPetAngry));
+        } else if (myPet.isHungry()) {
+            petSpriteLabel.setIcon(myPet.getType() == 1 ? redPetHungry
+                    : (myPet.getType() == 2 ? bluePetHungry : pinkPetHungry));
+        } else {
+            // Normal state
+            petSpriteLabel.setIcon(myPet.getType() == 1 ? redPetNormal
+                    : (myPet.getType() == 2 ? bluePetNormal : pinkPetNormal));
+        }
     }
 
     public static ImageIcon changeIconSize(ImageIcon icon, int width, int height) {
