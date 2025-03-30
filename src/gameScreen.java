@@ -42,6 +42,8 @@ public class gameScreen extends JFrame {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(1200, 900);
         this.setLocationRelativeTo(null);
+        this.setResizable(false);
+
 
         this.saveFileName = saveFileName;
 
