@@ -59,6 +59,8 @@ public class petSelect extends JFrame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(1200, 900);  
         this.setLocationRelativeTo(null);
+        this.setResizable(false);
+
         
 
             /// --- Load Images ---
