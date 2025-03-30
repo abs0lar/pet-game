@@ -270,6 +270,16 @@ public abstract class Pet {
     }
 
     /**
+     * Sets the sleep level of the pet.
+     * The value is clamped between 0 and the pet's maximum sleep.
+     * 
+     * @param sleep The new sleep level.
+     */
+    public void setSleeping(boolean isSleeping) {
+        this.isSleeping = isSleeping;
+    }
+
+    /**
      * Sets the type of the pet.
      * 
      * @param type The type of the pet.
@@ -304,8 +314,6 @@ public abstract class Pet {
         if (sleep == 0) {
             health -= 10; // health penalty if sleep reaches zero
             isSleeping = true;
-        } else {
-            isSleeping = false;
         }
 
         // update fullness

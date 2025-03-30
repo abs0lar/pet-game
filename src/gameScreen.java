@@ -33,6 +33,7 @@ public class gameScreen extends JFrame {
     private ImageIcon pinkPetDead;
 
     private JLabel petSpriteLabel;
+    private Timer sleepTimer;
 
     /**
      * Constructor
@@ -223,6 +224,23 @@ public class gameScreen extends JFrame {
         petLabel.setBounds(70, 200, 300, 40);
         mainPanel.add(petLabel);
 
+        // for sleep button
+        sleepTimer = new Timer(1000, new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // increase sleep overtime
+                if (myPet.getSleep() < myPet.getMaxSleep()) {
+                    myPet.setSleep(Math.min(100, myPet.getSleep() + 5));
+                    // update sleep bar and image
+                    sleepBar.setValue(myPet.getSleep());
+                } else {
+                    myPet.setSleeping(false);
+                    updatePetImage(myPet);
+                    System.out.println("pet waking up");
+                    sleepTimer.stop(); // stop the timer once sleep is max
+                }
+            }
+        });
+
         // buttons
         String[] actions = { "Feed Pet", "Give Gift", "Put Pet to Sleep" };
         int yPos = 400;
@@ -245,34 +263,17 @@ public class gameScreen extends JFrame {
                         System.out.println("Giving a gift...");
 
                     } else if (action.equals("Put Pet to Sleep")) {
-                        // if dead or sleeping tell user
+                        // sleep only if we can
                         if (myPet.isDead()) {
                             System.out.println("The pet is dead. It cannot sleep.");
-                            return;
                         } else if (myPet.isAngry()) {
                             System.out.println("The pet is too angry to sleep!");
-                            return;
+                        } else {
+                            System.out.println("Pet going to sleep");
+                            myPet.setSleeping(true);
+                            updatePetImage(myPet);
+                            sleepTimer.start();
                         }
-                        // otherwise start adding sleep points
-                        System.out.println("Putting the pet to sleep...!");
-                        // start a new thread to handle the sleep process
-                        new Thread(() -> {
-                            while (myPet.getSleep() < myPet.getMaxSleep()) {
-                                myPet.setSleep(myPet.getSleep() + 2);
-                                try {
-                                    Thread.sleep(1000); // Add delay for points to be added
-                                } catch (InterruptedException z) {
-                                    Thread.currentThread().interrupt();
-                                }
-                                // Update UI in the Event Dispatch Thread (EDT)
-                                SwingUtilities.invokeLater(() -> {
-                                    // Update the sleep bar
-                                    sleepBar.setValue(myPet.getSleep());
-                                });
-                            }
-                        }).start();
-                        System.out.println("The pet is now awake and at full sleep!");
-                        updatePetImage(myPet);
                     }
                 }
             });
@@ -282,7 +283,7 @@ public class gameScreen extends JFrame {
         }
 
         // adding stat decay logic so pet loses stats overtime
-        Timer petStatDecay = new Timer(60000, new ActionListener() {
+        Timer petStatDecay = new Timer(30000, new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 // every 60 seconds the pet will lose these stats
                 myPet.setFullness(Math.max(0, myPet.getFullness() - 5));
@@ -294,6 +295,11 @@ public class gameScreen extends JFrame {
                 sleepBar.setValue(myPet.getSleep());
                 happinessBar.setValue(myPet.getHappiness());
                 updatePetImage(myPet);
+
+                if (myPet.isSleeping()) {
+                    System.out.println("Pet going to sleep");
+                    sleepTimer.start();
+                }
 
                 // logic for notifying user WHEN STAT DROPS BELOW 25%
             }
