@@ -126,6 +126,7 @@ public class gameScreen extends JFrame {
         myPet.setSprite(petStats.get("petImage"));
         myPet.setType(Integer.parseInt(petStats.get("petType")));
         myPet.setScore(Integer.parseInt(petStats.get("gameScore")));
+        myPet.setSpecialStat(Integer.parseInt(petStats.get("petSpecialStat")))
 
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
