@@ -136,6 +136,12 @@ public class RevivePet extends JFrame
             else if(checkCSVFile("src/csvFiles/stats1.csv") == -1)
             {
                 System.out.println("EPMTY FILE");
+
+                //show user that file is empty
+                new DisplayEmptyFile();
+
+                dispose();
+                System.out.println("switching to display empty file");
             }
             else
             {
@@ -157,6 +163,12 @@ public class RevivePet extends JFrame
             else if(checkCSVFile("src/csvFiles/stats2.csv") == -1)
             {
                 System.out.println("EPMTY FILE");
+
+                //show user that file is empty
+                new DisplayEmptyFile();
+
+                dispose();
+                System.out.println("switching to display empty file");
             }
             else
             {
@@ -179,6 +191,12 @@ public class RevivePet extends JFrame
             else if(checkCSVFile("src/csvFiles/stats3.csv") == -1)
             {
                 System.out.println("EPMTY FILE");
+
+                //show user that file is empty
+                new DisplayEmptyFile();
+
+                dispose();
+                System.out.println("switching to display empty file");
             }
             else
             {
