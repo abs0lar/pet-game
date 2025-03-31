@@ -14,11 +14,11 @@ javac -d bin src/FILENAME.java src/FILENAME2.java
 
 _Command 2_
 
-jar -cvf MyGame.jar -C bin/ . -C src/ images/
+jar -cvf MyGame.jar -C bin/ . -C src/ images/ -C src/ csvFiles/
 
 _Command 3_
 
-jar -cvfm MyGame.jar manifest.txt -C bin/ . -C src/ images/
+jar -cvfm MyGame.jar manifest.txt -C bin/ . -C src/ images/ -C src/ csvFiles/
 
 _Command 4_
 
