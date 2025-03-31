@@ -50,6 +50,7 @@ public class MainMenu extends JFrame {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(1200, 900);
         this.setLocationRelativeTo(null);
+        this.setResizable(false);
         this.setTitle("PixelPal - Main Menu");
 
         /// --- Load Images ---
@@ -84,6 +85,24 @@ public class MainMenu extends JFrame {
         BorderLayout myLayout = new BorderLayout();
         // set the layout
         mainMenuPanel.setLayout(myLayout);
+
+
+        //Text that shows out group's info
+        JLabel group52Label = new JLabel("<html>Developed by:<br>Davit Narjaryan, Dorty Ange Sanduk Makaloni, Elvis Thai, Gabriel Rovis-Palmer, Khanh Vy (Yvonne) Dao<br>Group: 52<br>Winter 2025<br>Created for CS2212 at Western University</html>");
+        group52Label.setFont(new Font("Comic Sans MS", Font.PLAIN, 12));
+        group52Label.setForeground(Color.BLACK);
+        group52Label.setBorder(new EmptyBorder(10,10,0,10));
+        
+        //new panel for the group52Label
+        JPanel labelPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        labelPanel.setOpaque(false);
+        labelPanel.add(group52Label);
+        
+        //add panel to the bottom of main panel
+        mainMenuPanel.add(labelPanel, BorderLayout.SOUTH);
+        
+        this.add(mainMenuPanel);
+        this.setVisible(true);
 
         // set the rectangle to be centred
         rectangleLabel.setHorizontalAlignment(SwingConstants.CENTER);

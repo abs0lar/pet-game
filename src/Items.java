@@ -2,7 +2,8 @@ import java.util.Hashtable;
 
 /**
  * The class to show Items (food, gifts and special items)
- * to give to the pet. 
+ * to give to the pet.
+ * 
  * @author Dorty Makaloni
  */
 public class Items {
@@ -13,7 +14,7 @@ public class Items {
     private Hashtable<String, Integer> foodsTable;
     private Hashtable<String, Integer> giftsTable;
     private Hashtable<String, Integer> medsTable;
-    private Hashtable<String, Integer> insulinsTable;   
+    private Hashtable<String, Integer> insulinsTable;
 
     /**
      * This constructor initialises and sets up the foods, gifts
@@ -40,7 +41,6 @@ public class Items {
         insulins[1] = "Moderate Insulin";
         insulins[2] = "Strong Insulin";
 
-
         foodsTable = new Hashtable<>();
         giftsTable = new Hashtable<>();
         medsTable = new Hashtable<>();
@@ -64,39 +64,44 @@ public class Items {
 
     /**
      * Gets the list of food items to feed the pet
+     * 
      * @return food - the list of food items
      */
-    public String[] getFoods(){
+    public String[] getFoods() {
         return foods;
     }
 
     /**
      * Gets the list of gifts to give to the pet
+     * 
      * @return gifts - the list of gifts
      */
-    public String[] getGifts(){
+    public String[] getGifts() {
         return gifts;
     }
 
     /**
      * Gets the medicine types to give to the pet
+     * 
      * @return meds - the list of medicine types
      */
-    public String[] getMeds(){
+    public String[] getMeds() {
         return meds;
     }
 
     /**
      * Gets the insulin types to give to the pet
+     * 
      * @return insulins - the list of insulin types
      */
-    public String[] getInsulins(){
+    public String[] getInsulins() {
         return insulins;
     }
 
     /**
      * Gets the number of points that a specific food
      * item gives to increase fullness
+     * 
      * @param food
      * @return the number of points the food item gives
      */
@@ -107,16 +112,18 @@ public class Items {
     /**
      * Gets the number of points that a specific gift
      * gives to increase happiness
+     * 
      * @param gift
      * @return the number of points the gift gives
      */
     public int getGiftValue(String gift) {
         return giftsTable.get(gift);
-    } 
-    
+    }
+
     /**
      * Gets the number of points that a specific medicine
      * gives to increase pet1's special stat
+     * 
      * @param med
      * @return the number of points the medicine gives
      */
@@ -127,6 +134,7 @@ public class Items {
     /**
      * Gets the number of points that a specific insulin
      * gives to increase pet2's special stat
+     * 
      * @param insulin
      * @return the number of points the insulin gives
      */

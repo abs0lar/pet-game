@@ -9,13 +9,14 @@ import java.awt.event.ActionListener;
  * 
  * Author: Elvis Thai
  */
-public class tutorialScreen {
+public class tutorialScreen extends JFrame{
 
     /**
      * Constructs the tutorial screen, setting up the JFrame and adding the tutorial
      * content.
      */
     public tutorialScreen() {
+        
         // load the background image and tutorial text image
         ImageIcon backgroundImage = new ImageIcon(getClass().getResource("/images/bkg.png"));
         ImageIcon tutorialText = new ImageIcon(getClass().getResource("/images/tutorialText.png"));
@@ -70,7 +71,10 @@ public class tutorialScreen {
         JFrame frame = new JFrame("PixelPal - Tutorial");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1200, 900);
+        frame.setLocationRelativeTo(null);
         frame.add(imagePanel);
         frame.setVisible(true);
+        frame.setResizable(false);
+
     }
 }
