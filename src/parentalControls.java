@@ -177,6 +177,19 @@ public class parentalControls extends JFrame
 
         });
 
+        //view stats button
+        viewStatsButton.addActionListener(e -> {
+
+            //make a new instance of the view stats class
+            new ViewStats();
+
+            //close the parental controls
+            dispose();
+            System.out.println("switching to view stats screen");
+
+        });
+        
+
 
         // add all attributes to the main panel
         parentalControlsPanel.add(this.rectangleLabel, BorderLayout.CENTER);
