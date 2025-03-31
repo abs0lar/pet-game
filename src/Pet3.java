@@ -155,4 +155,27 @@ public class Pet3 extends Pet {
             setHealth(getHealth() + 10);
     }
 
+        /**
+     * Gives this pet its melatonin for insomnia
+     * which increases its special stat
+     * @param melatonin
+     */
+    public void giveMelatonin(String melatonin) {
+        if (isDead()){
+            System.out.println("The pet is dead. It cannot take melatonin.");
+            return;
+        } else if (isSleeping()) {
+            System.out.println("The pet is sleeping. It cannot take melatonin.");
+            return;
+        } else if (isAngry()) {
+            System.out.println("The pet is too angry to take its melatonin!");
+            return;            
+        }
+
+        if (getSpecialStat() + items.getMelatoninValue(melatonin) > getMaxSpecialStat())
+            setSpecialStat(getMaxSpecialStat());
+        else
+            setSpecialStat(getSpecialStat() + items.getMelatoninValue(melatonin));
+    }
+
 }

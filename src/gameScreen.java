@@ -354,6 +354,52 @@ public class gameScreen extends JFrame {
         });
         updateState.start(); // start checking for state of pet
 
+        Timer pet25Checker = new Timer(1000, new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // every second the checks are made
+                if (myPet.getFullness() < 25) {
+                    hungerBar.setForeground(Color.RED);
+                    hungerBar.setBackground(Color.WHITE);                
+                }else{
+                    hungerBar.setForeground(Color.PINK);
+                    hungerBar.setBackground(Color.WHITE); 
+                }
+
+                if (myPet.getHealth() < 25) {
+                    healthBar.setForeground(Color.RED);
+                    healthBar.setBackground(Color.WHITE);                
+                }else{
+                    healthBar.setForeground(Color.GREEN);
+                    healthBar.setBackground(Color.WHITE); 
+                }
+                
+                if (myPet.getHappiness() < 25) {
+                    happinessBar.setForeground(Color.RED);
+                    happinessBar.setBackground(Color.WHITE);                
+                }else{
+                    happinessBar.setForeground(Color.YELLOW);
+                    happinessBar.setBackground(Color.WHITE); 
+                }
+
+                if (myPet.getSleep() < 25) {
+                    sleepBar.setForeground(Color.RED);
+                    sleepBar.setBackground(Color.WHITE);                
+                }else{
+                    sleepBar.setForeground(Color.BLUE);
+                    sleepBar.setBackground(Color.WHITE); 
+                }
+
+                if (myPet.getSpecialStat() < 25) {
+                    specialBar.setForeground(Color.RED);
+                    specialBar.setBackground(Color.WHITE);                
+                }else{
+                    specialBar.setForeground(Color.ORANGE);
+                    specialBar.setBackground(Color.WHITE); 
+                }
+            }
+        });
+        pet25Checker.start(); // start checker
+
         JButton returnButton = new JButton("Return to Main Menu");
         returnButton.setBounds(880, 720, 300, 60);
         returnButton.setBackground(Color.GREEN);

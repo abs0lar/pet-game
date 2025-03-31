@@ -11,10 +11,14 @@ public class Items {
     private final String[] gifts = new String[5];
     private final String[] meds = new String[3];
     private final String[] insulins = new String[3];
+    private final String[] melatonins = new String[3];
+
     private Hashtable<String, Integer> foodsTable;
     private Hashtable<String, Integer> giftsTable;
     private Hashtable<String, Integer> medsTable;
     private Hashtable<String, Integer> insulinsTable;
+    private Hashtable<String, Integer> melatoninsTable;
+
 
     /**
      * This constructor initialises and sets up the foods, gifts
@@ -41,10 +45,16 @@ public class Items {
         insulins[1] = "Moderate Insulin";
         insulins[2] = "Strong Insulin";
 
+        melatonins[0] = "Simple Melatonin";
+        melatonins[1] = "Moderate Melatonin";
+        melatonins[2] = "Strong Melatonin";
+
+
         foodsTable = new Hashtable<>();
         giftsTable = new Hashtable<>();
         medsTable = new Hashtable<>();
         insulinsTable = new Hashtable<>();
+        melatoninsTable = new Hashtable<>();
 
         // The values are 5, 10, 15, 20 and 25
         for (int i = 0; i < 5; i++) {
@@ -58,6 +68,8 @@ public class Items {
             int val = (i + 1) * 15;
             medsTable.put(meds[i], val);
             insulinsTable.put(insulins[i], val);
+            melatoninsTable.put(melatonins[i], val);
+
         }
 
     }
@@ -96,6 +108,15 @@ public class Items {
      */
     public String[] getInsulins() {
         return insulins;
+    }
+
+    /**
+     * Gets the melatonin types to give to the pet
+     * 
+     * @return melatonins - the list of melatonin types
+     */
+    public String[] getMelatonins() {
+        return melatonins;
     }
 
     /**
@@ -139,7 +160,18 @@ public class Items {
      * @return the number of points the insulin gives
      */
     public int getInsulinValue(String insulin) {
-        return giftsTable.get(insulin);
+        return insulinsTable.get(insulin);
+    }
+
+    /**
+     * Gets the number of points that a specific melatonin
+     * gives to increase pet3's special stat
+     * 
+     * @param melatonin
+     * @return the number of points the melatonin gives
+     */
+    public int getMelatoninValue(String melatonin) {
+        return melatoninsTable.get(melatonin);
     }
 
 }

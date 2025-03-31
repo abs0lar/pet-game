@@ -130,12 +130,24 @@ public class RevivePet extends JFrame
             //call the csv file checker function to see the pet health
             if(checkCSVFile("src/csvFiles/stats1.csv") == 0)
             {
-
+                System.out.println("PET IS DEAD");
             } 
+            //if -1 is returned, csv file is empty
+            else if(checkCSVFile("src/csvFiles/stats1.csv") == -1)
+            {
+                System.out.println("EPMTY FILE");
+
+                //show user that file is empty
+                new DisplayEmptyFile();
+
+                dispose();
+                System.out.println("switching to display empty file");
+            }
             else
             {
-
+                System.out.println("PET IS ALIVE");
             }
+
 
         });
 
@@ -145,12 +157,24 @@ public class RevivePet extends JFrame
             //call the csv file checker function to see the pet health
             if(checkCSVFile("src/csvFiles/stats2.csv") == 0)
             {
-
+                System.out.println("PET IS DEAD");
             } 
+            //if -1 is returned, csv file is empty
+            else if(checkCSVFile("src/csvFiles/stats2.csv") == -1)
+            {
+                System.out.println("EPMTY FILE");
+
+                //show user that file is empty
+                new DisplayEmptyFile();
+
+                dispose();
+                System.out.println("switching to display empty file");
+            }
             else
             {
-
+                System.out.println("PET IS ALIVE");
             }
+
 
         });
 
@@ -159,13 +183,24 @@ public class RevivePet extends JFrame
         save3.addActionListener(e -> {
 
             //call the csv file checker function to see the pet health
-            if(checkCSVFile("src/csvFiles/stats1.csv") == 0)
+            if(checkCSVFile("src/csvFiles/stats3.csv") == 0)
             {
-
+                System.out.println("PET IS DEAD");
             } 
+            //if -1 is returned, csv file is empty
+            else if(checkCSVFile("src/csvFiles/stats3.csv") == -1)
+            {
+                System.out.println("EPMTY FILE");
+
+                //show user that file is empty
+                new DisplayEmptyFile();
+
+                dispose();
+                System.out.println("switching to display empty file");
+            }
             else
             {
-
+                System.out.println("PET IS ALIVE");
             }
 
         });
@@ -194,6 +229,9 @@ public class RevivePet extends JFrame
     /**
      * 
      * @return the health of the pet from the corrspoding csv file
+     * @return -1 if the csv file is empty
+     * @return 0 if pet health is 0
+     * @return 2 if pet health is not 0
      * 
      * @param file the csv file name in type string
      * 
@@ -201,6 +239,68 @@ public class RevivePet extends JFrame
     private int checkCSVFile(String file)
     {
 
+        String currentLine;
+        String seperator = ",";
+        String skipHeader;
+        int petHealth;
+        
+        //open up the csv file using buffered reader
+        BufferedReader br = null;
+
+
+        try 
+        {
+
+            br = new BufferedReader(new FileReader(file));
+
+            //skip first line
+            skipHeader = br.readLine();
+
+            //return -1 if the file is empty
+            if (skipHeader == null) 
+            {
+                return -1;
+            }
+
+            //get the current line
+            currentLine = br.readLine();
+
+            //parse csv line
+            String[] fields = currentLine.split(seperator);
+            
+            //get the 5th column since thats where the pet health is
+            petHealth = Integer.parseInt(fields[5]);
+            
+            //if the pet health is not 0, return 2
+            if(petHealth != 0)
+            {
+                return 2;
+            }
+            else
+            {
+                return 0;
+            }
+
+
+        } catch (IOException e) 
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+
+            if (br != null) 
+            {
+                try 
+                {
+                    br.close();
+                } catch (IOException e) 
+                {
+                    e.printStackTrace();
+                }
+            }
+
+        }
 
 
         return 0;
