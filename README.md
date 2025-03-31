@@ -6,12 +6,6 @@ To compile all the classes:
 
 javac -d bin src/*.java 
 
-or
-
-To compile specific classes only:
-
-javac -d bin src/FILENAME.java src/FILENAME2.java 
-
 _Command 2_
 
 jar -cvf MyGame.jar -C bin/ . -C src/ images/ -C src/ csvFiles/
