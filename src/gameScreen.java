@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 
 /**
  * @author Gabriel Rovis-Palmer
+ * @author Elvis Thai
  * @date March 27, 2025
  * @description This class will implement the main screen for the game
  */
@@ -215,12 +216,6 @@ public class gameScreen extends JFrame {
         mainPanel.add(specialLabel);
         mainPanel.add(specialBar);
 
-        // Score and name
-        JLabel scoreLabel = new JLabel("Score: " + myPet.getScore());
-        scoreLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
-        scoreLabel.setBounds(70, 220, 100, 60);
-        mainPanel.add(scoreLabel);
-
         JLabel petLabel = new JLabel(myPet.getName());
         petLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 24));
         petLabel.setBounds(70, 200, 300, 40);
@@ -249,7 +244,7 @@ public class gameScreen extends JFrame {
         int yPos = 300;
         for (String action : actions) {
             JButton button = new JButton(action);
-            button.setBounds(30, yPos, 400, 80);
+            button.setBounds(30, yPos, 400, 60);
             button.setBackground(Color.GREEN);
             button.setFont(new Font("Arial", Font.BOLD, 20));
 
@@ -314,7 +309,8 @@ public class gameScreen extends JFrame {
                             Inventory inventoryWindow = new Inventory(myPet, "Insulin");
                             inventoryWindow.setVisible(true);
                         } else {
-                            // logic to open special attribute of pet 3
+                            Inventory inventoryWindow = new Inventory(myPet, "Melatonin");
+                            inventoryWindow.setVisible(true);
                         }
 
                     }
@@ -416,6 +412,23 @@ public class gameScreen extends JFrame {
             }
         });
         pet25Checker.start(); // start checker
+
+
+        JLabel scoreLabel = new JLabel("Score: " + myPet.getScore());
+        scoreLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
+        scoreLabel.setBounds(70, 220, 100, 60);
+        mainPanel.add(scoreLabel);
+
+        Timer updateScore = new Timer(1000, new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                //update the score every second
+                int scoreTotal = myPet.getScore();
+                scoreLabel.setText("Score: " + scoreTotal); 
+            }
+        });
+        updateScore.start();
+        
+
 
         JButton returnButton = new JButton("Return to Main Menu");
         returnButton.setBounds(880, 720, 300, 60);
