@@ -153,6 +153,18 @@ public class parentalControls extends JFrame
 
         });
 
+        //revive pet button
+        revivePetButton.addActionListener(e -> {
+
+            //make a new instance of the parental settings screen
+            new RevivePet();
+
+            //close the parental controls
+            dispose();
+            System.out.println("switching to revive pet");
+
+        });
+
 
         // add all attributes to the main panel
         parentalControlsPanel.add(this.rectangleLabel, BorderLayout.CENTER);
