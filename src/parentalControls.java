@@ -169,7 +169,8 @@ public class parentalControls extends JFrame
         resetStatsButton.addActionListener(e -> {
 
             //make a new instance of the reset stats screen class
-            new ResetStatsScreen();
+            //new ResetStatsScreen();
+            new viewStats2();
 
             //close the parental controls
             dispose();
