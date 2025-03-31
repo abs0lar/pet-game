@@ -146,6 +146,12 @@ public class RevivePet extends JFrame
             else
             {
                 System.out.println("PET IS ALIVE");
+                
+                //show the user that the pet is alive and unable to be revived
+                new DisplayAlivePet();
+
+                dispose();
+                System.out.println("switching to display alive pet");
             }
 
 
@@ -173,6 +179,12 @@ public class RevivePet extends JFrame
             else
             {
                 System.out.println("PET IS ALIVE");
+                
+                //show the user that the pet is alive and unable to be revived
+                new DisplayAlivePet();
+
+                dispose();
+                System.out.println("switching to display alive pet");
             }
 
 
@@ -201,6 +213,12 @@ public class RevivePet extends JFrame
             else
             {
                 System.out.println("PET IS ALIVE");
+
+                //show the user that the pet is alive and unable to be revived
+                new DisplayAlivePet();
+
+                dispose();
+                System.out.println("switching to display alive pet");
             }
 
         });
