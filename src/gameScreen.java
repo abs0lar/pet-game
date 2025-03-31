@@ -44,7 +44,6 @@ public class gameScreen extends JFrame {
         this.setLocationRelativeTo(null);
         this.setResizable(false);
 
-
         this.saveFileName = saveFileName;
 
         this.redPetNormal = changeIconSize(
@@ -244,8 +243,9 @@ public class gameScreen extends JFrame {
         });
 
         // action buttons
-        String[] actions = { "Feed Pet", "Give Gift", "Put Pet to Sleep","Take to the Vet", "Play", "Exercise" , "Open Inventory"};
-        int yPos = 400;
+        String[] actions = { "Feed Pet", "Give Gift", "Put Pet to Sleep", "Take to the Vet", "Play", "Exercise",
+                "Open Inventory" };
+        int yPos = 300;
         for (String action : actions) {
             JButton button = new JButton(action);
             button.setBounds(30, yPos, 400, 80);
