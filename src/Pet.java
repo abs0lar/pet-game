@@ -31,11 +31,15 @@ public abstract class Pet {
     private boolean isHungry = false;
     private boolean isAngry = false;
 
-    //abstract methods that all pets will have
+    // abstract methods that all pets will have
     public abstract void feed(String food);
-    public abstract void giveGift(String gift); 
+
+    public abstract void giveGift(String gift);
+
     public abstract void visitVet();
+
     public abstract void play();
+
     public abstract void exercise();
 
     /**
@@ -243,7 +247,7 @@ public abstract class Pet {
      * @param specialStat The new special stat value.
      */
     public void setSpecialStat(int specialStat) {
-        this.health = Math.max(0, Math.min(specialStat, maxSpecialStat));
+        this.specialStat = Math.max(0, Math.min(specialStat, maxSpecialStat));
     }
 
     /**
