@@ -13,8 +13,10 @@ import java.util.HashMap;
  */
 public class Inventory extends JFrame {
 
-    // create an instance of the Items class to get items
+    // create an instance of the Items class to get items and pet to update its
+    // inventory
     private Items items;
+    private Pet pet;
 
     // inventories for different categories of items
     private HashMap<String, Integer> foodInventory;
@@ -23,7 +25,6 @@ public class Inventory extends JFrame {
     private HashMap<String, Integer> insulinInventory;
 
     // ui components for category selection, item selection, and quantity input
-    private JComboBox<String> categoryComboBox;
     private JComboBox<String> itemComboBox;
     private JTextArea inventoryArea;
     private JButton useItemButton;
@@ -31,7 +32,8 @@ public class Inventory extends JFrame {
     /**
      * Constructor to initialize the Inventory window and set up UI components
      */
-    public Inventory() {
+    public Inventory(Pet pet, String initialCategory) {
+        this.pet = pet;
         items = new Items();
 
         // initialize the inventories
@@ -65,14 +67,9 @@ public class Inventory extends JFrame {
 
         setLayout(new BorderLayout()); // layout setup
 
-        // category Selection
-        String[] categories = { "Food", "Gift", "Med", "Insulin" };
-        categoryComboBox = new JComboBox<>(categories);
-        categoryComboBox.addActionListener(new CategorySelectionListener());
-
         // item Selection
         itemComboBox = new JComboBox<>();
-        updateItemComboBox();
+        updateItemComboBox(initialCategory);
 
         // Use item button
         useItemButton = new JButton("Use Item");
@@ -86,8 +83,6 @@ public class Inventory extends JFrame {
         // set up the UI panel
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(6, 2));
-        panel.add(new JLabel("Category:"));
-        panel.add(categoryComboBox);
         panel.add(new JLabel("Item:"));
         panel.add(itemComboBox);
         panel.add(new JLabel("Quantity:"));
@@ -105,8 +100,7 @@ public class Inventory extends JFrame {
      * Updates the item combo box based on the selected category.
      * When the category changes, it updates the items list in the combo box.
      */
-    private void updateItemComboBox() {
-        String category = (String) categoryComboBox.getSelectedItem();
+    private void updateItemComboBox(String category) {
         itemComboBox.removeAllItems();
 
         switch (category) {
@@ -168,23 +162,13 @@ public class Inventory extends JFrame {
     }
 
     /**
-     * Listener for category selection. It updates the item list based on the
-     * selected category.
-     */
-    private class CategorySelectionListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            updateItemComboBox();
-        }
-    }
-
-    /**
      * Listener for using an item. It decreases the quantity of the selected item.
      */
     private class UseItemListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             // get the selected category from the dropdown menu and item
-            String category = (String) categoryComboBox.getSelectedItem();
             String item = (String) itemComboBox.getSelectedItem();
+            String category = getCurrentCategory();
 
             // determine which inventory to use based on the selected category
             HashMap<String, Integer> inventory = switch (category) {
@@ -197,13 +181,71 @@ public class Inventory extends JFrame {
 
             // if the inventory exists and the item has at least one quantity left
             if (inventory != null && inventory.getOrDefault(item, 0) > 0) {
-                // reduce the item's quantity by 1 and update the UI
-                inventory.put(item, inventory.get(item) - 1);
-                updateInventoryDisplay();
+                // apply stat change based on the item used
+                if (category.equals("Food")) {
+                    pet.feed(item);
+                    // reduce the item's quantity by 1 and update the UI
+                    inventory.put(item, inventory.get(item) - 1);
+                    updateInventoryDisplay();
+                } else if (category.equals("Gift")) {
+                    pet.giveGift(item);
+                    // reduce the item's quantity by 1 and update the UI
+                    inventory.put(item, inventory.get(item) - 1);
+                    updateInventoryDisplay();
+                } else if (category.equals("Med")) {
+                    // only pet 1 can use meds
+                    if (pet instanceof Pet1) {
+                        ((Pet1) pet).giveMed(item);
+                        // reduce the item's quantity by 1 and update the UI
+                        inventory.put(item, inventory.get(item) - 1);
+                        updateInventoryDisplay();
+                    } else {
+                        JOptionPane.showMessageDialog(null, "This pet cannot take medicine.", "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
+                } else if (category.equals("Insulin")) {
+                    // only pet 2 can use insulin
+                    if (pet instanceof Pet2) {
+                        ((Pet2) pet).giveInsulin(item);
+                        // reduce the item's quantity by 1 and update the UI
+                        inventory.put(item, inventory.get(item) - 1);
+                        updateInventoryDisplay();
+                    } else {
+                        JOptionPane.showMessageDialog(null, "This pet cannot take insulin.", "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
+                }
             } else {
                 // if no more of the item show message
                 JOptionPane.showMessageDialog(null, "No more " + item + " left!");
             }
         }
     }
+
+    /**
+     * Determines the current category of the selected item in the itemComboBox.
+     * The method checks the available items in the combo box and identifies
+     * which category the selected item belongs to by comparing it with the
+     * inventories for food, gifts, medicines, and insulin.
+     *
+     * @return The category of the selected item as a String (e.g., "Food", "Gift",
+     *         "Med", or "Insulin"), or null if no matching category is found or
+     *         the combo box is empty.
+     */
+    private String getCurrentCategory() {
+        String item = (String) itemComboBox.getSelectedItem();
+
+        // check each category's inventory to see which category this item belongs to
+        if (foodInventory.containsKey(item)) {
+            return "Food";
+        } else if (giftInventory.containsKey(item)) {
+            return "Gift";
+        } else if (medInventory.containsKey(item)) {
+            return "Med";
+        } else if (insulinInventory.containsKey(item)) {
+            return "Insulin";
+        }
+        return null;
+    }
+
 }

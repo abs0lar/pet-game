@@ -15,27 +15,30 @@ public class Pet1 extends Pet {
     /**
      * Creates a new instance of Pet1 with predefined attributes.
      *
-     * @param name        The pet's name.
-     * @param imgName     The image filename for the pet.
-     * @param maxHealth   Maximum health of the pet.
-     * @param maxSleep    Maximum sleep value.
-     * @param maxFullness Maximum food level.
-     * @param maxHappiness Maximum happiness level.
+     * @param name           The pet's name.
+     * @param imgName        The image filename for the pet.
+     * @param maxHealth      Maximum health of the pet.
+     * @param maxSleep       Maximum sleep value.
+     * @param maxFullness    Maximum food level.
+     * @param maxHappiness   Maximum happiness level.
      * @param maxSpecialStat Special stat related to the pet.
-     * @param type        Type of pet.
-     * @param score The score of the game
+     * @param type           Type of pet.
+     * @param score          The score of the game
      */
-    public Pet1(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness, int maxSpecialStat, int type, int score) {
+    public Pet1(String name, String imgName, int maxHealth, int maxSleep, int maxFullness, int maxHappiness,
+            int maxSpecialStat, int type, int score) {
         // Create Pet1 based on set attributes
         super(name, imgName, 70, 100, 100, 100, 100, 1, 0);
+        this.items = new Items();
     }
 
     /**
      * Feeds the pet, increasing fullness but decreasing happiness if overfed.
+     * 
      * @param food
      */
     public void feed(String food) {
-        if (isDead()){
+        if (isDead()) {
             System.out.println("The pet is dead. It cannot be fed.");
             return;
         } else if (isSleeping()) {
@@ -43,10 +46,10 @@ public class Pet1 extends Pet {
             return;
         } else if (isAngry()) {
             System.out.println("The pet is too angry to eat!");
-            return;            
+            return;
         }
 
-        if (getFullness() == getMaxFullness()){
+        if (getFullness() == getMaxFullness()) {
             System.out.println("The pet is full.");
             setHappiness(getHappiness() - 5); // Overfeeding reduces happiness
             return;
@@ -56,21 +59,21 @@ public class Pet1 extends Pet {
             setFullness(getMaxFullness());
         else
             setFullness(getFullness() + items.getFoodValue(food));
-       
+
     }
 
     /**
      * Plays with the pet, increasing happiness but decreasing sleep and fullness.
      */
     public void play() {
-        if (isDead()){
+        if (isDead()) {
             System.out.println("The pet is dead. It cannot play.");
             return;
         } else if (isSleeping()) {
             System.out.println("The pet is sleeping. It cannot play.");
             return;
         }
-        
+
         if (getHappiness() + 15 > getMaxHappiness())
             setHappiness(getMaxHappiness());
         else
@@ -79,17 +82,18 @@ public class Pet1 extends Pet {
 
     /**
      * Gives a gift to the pet, increasing happiness.
+     * 
      * @param gift
      */
     public void giveGift(String gift) {
-        if (isDead()){
+        if (isDead()) {
             System.out.println("The pet is dead. It cannot receive gifts.");
             return;
         } else if (isSleeping()) {
             System.out.println("The pet is sleeping. It cannot receive gifts.");
             return;
         }
-        
+
         if (getHappiness() + items.getGiftValue(gift) > getMaxHappiness())
             setHappiness(getMaxHappiness());
         else
@@ -100,7 +104,7 @@ public class Pet1 extends Pet {
      * Takes the pet to the vet, increasing health.
      */
     public void visitVet() {
-        if (isDead()){
+        if (isDead()) {
             System.out.println("The pet is dead. It cannot visit the vet.");
             return;
         } else if (isSleeping()) {
@@ -108,13 +112,12 @@ public class Pet1 extends Pet {
             return;
         } else if (isAngry()) {
             System.out.println("The pet is too angry to visit the vet!");
-            return;            
+            return;
         }
 
         if (getHealth() + 30 > getMaxHealth()) {
             setHealth(getMaxHealth());
-        }
-        else
+        } else
             setHealth(getHealth() + 30);
     }
 
@@ -122,7 +125,7 @@ public class Pet1 extends Pet {
      * Exercises the pet, increasing health, but decreasing sleep and fullness.
      */
     public void exercise() {
-        if (isDead()){
+        if (isDead()) {
             System.out.println("The pet is dead. It cannot be fed.");
             return;
         } else if (isSleeping()) {
@@ -130,7 +133,7 @@ public class Pet1 extends Pet {
             return;
         } else if (isAngry()) {
             System.out.println("The pet is too angry to eat!");
-            return;            
+            return;
         }
 
         // Decrease sleep
@@ -144,7 +147,7 @@ public class Pet1 extends Pet {
             setFullness(0);
         else
             setFullness(getFullness() - 10);
-        
+
         // Increase health
         if (getHealth() + 10 > getMaxHealth())
             setHealth(getMaxHealth());
@@ -155,10 +158,11 @@ public class Pet1 extends Pet {
     /**
      * Gives this pet its medicine for schizophrenia,
      * which increases its special stat
+     * 
      * @param med
      */
-    public void giveMed(String med){
-        if (isDead()){
+    public void giveMed(String med) {
+        if (isDead()) {
             System.out.println("The pet is dead. It cannot take its medicine.");
             return;
         } else if (isSleeping()) {
@@ -166,14 +170,14 @@ public class Pet1 extends Pet {
             return;
         } else if (isAngry()) {
             System.out.println("The pet is too angry to take its medicine!");
-            return;            
+            return;
         }
 
         if (getSpecialStat() + items.getMedValue(med) > getMaxSpecialStat())
             setSpecialStat(getMaxSpecialStat());
         else
             setSpecialStat(getSpecialStat() + items.getMedValue(med));
-        
+
     }
 
 }

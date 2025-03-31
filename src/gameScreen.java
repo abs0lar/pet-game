@@ -243,8 +243,7 @@ public class gameScreen extends JFrame {
         });
 
         // action buttons
-        String[] actions = { "Feed Pet", "Give Gift", "Put Pet to Sleep", "Take to the Vet", "Play", "Exercise",
-                "Open Inventory" };
+        String[] actions = { "Feed Pet", "Give Gift", "Put Pet to Sleep", "Take to the Vet", "Play", "Exercise" };
         int yPos = 300;
         for (String action : actions) {
             JButton button = new JButton(action);
@@ -256,16 +255,19 @@ public class gameScreen extends JFrame {
             button.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     // depending on the action/name of the button it will execute that block of code
-                    //feed pet logic
+                    // feed pet logic
                     if (action.equals("Feed Pet")) {
-                        System.out.println("Feeding the pet...");
+                        System.out.println("Opening Inventory to feed pet..");
+                        Inventory inventoryWindow = new Inventory(myPet, "Food");
+                        inventoryWindow.setVisible(true);
 
-                    //give gift logic
+                        // give gift logic
                     } else if (action.equals("Give Gift")) {
+                        System.out.println("Opening Inventory to give gift..");
+                        Inventory inventoryWindow = new Inventory(myPet, "Gift");
+                        inventoryWindow.setVisible(true);
 
-                        System.out.println("Giving a gift...");
-                    
-                    //putting pet to sleep logic
+                        // putting pet to sleep logic
                     } else if (action.equals("Put Pet to Sleep")) {
                         // sleep only if we can
                         if (myPet.isDead()) {
@@ -278,11 +280,6 @@ public class gameScreen extends JFrame {
                             updatePetImage(myPet);
                             sleepTimer.start();
                         }
-                     //opening inventory logic
-                    }else if(action.equals("Open Inventory")) {
-                        System.out.println("Opening Inventory..");
-                        Inventory inventoryWindow = new Inventory();
-                        inventoryWindow.setVisible(true);
                     }
                 }
             });
@@ -297,8 +294,15 @@ public class gameScreen extends JFrame {
                 myPet.setFullness(Math.max(0, myPet.getFullness() - 5));
                 myPet.setSleep(Math.max(0, myPet.getSleep() - 3));
                 myPet.setHappiness(Math.max(0, myPet.getHappiness() - 2));
+            }
+        });
+        petStatDecay.start(); // start stat decay
 
-                // update the bars and the state of the pet
+        // adding update state so the pet's state is always accurate as well as its UI bars 
+        Timer updateState = new Timer(1000, new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // update the bars and the state of the pet every second to make sure it is
+                // updated
                 hungerBar.setValue(myPet.getFullness());
                 sleepBar.setValue(myPet.getSleep());
                 happinessBar.setValue(myPet.getHappiness());
@@ -309,10 +313,15 @@ public class gameScreen extends JFrame {
                     sleepTimer.start();
                 }
 
+                if (myPet.isDead()) {
+                    System.out.println("Pet is dead");
+                    // logic for dead pet
+                }
+
                 // logic for notifying user WHEN STAT DROPS BELOW 25%
             }
         });
-        petStatDecay.start(); // start stat decay
+        updateState.start(); // start checking for state of pet
 
         JButton returnButton = new JButton("Return to Main Menu");
         returnButton.setBounds(880, 720, 300, 60);
