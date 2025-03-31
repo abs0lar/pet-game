@@ -254,13 +254,16 @@ public class gameScreen extends JFrame {
             button.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     // depending on the action/name of the button it will execute that block of code
+                    //feed pet logic
                     if (action.equals("Feed Pet")) {
                         System.out.println("Feeding the pet...");
 
+                    //give gift logic
                     } else if (action.equals("Give Gift")) {
 
                         System.out.println("Giving a gift...");
-
+                    
+                    //putting pet to sleep logic
                     } else if (action.equals("Put Pet to Sleep")) {
                         // sleep only if we can
                         if (myPet.isDead()) {
@@ -273,6 +276,11 @@ public class gameScreen extends JFrame {
                             updatePetImage(myPet);
                             sleepTimer.start();
                         }
+                     //opening inventory logic
+                    }else if(action.equals("Open Inventory")) {
+                        System.out.println("Opening Inventory..");
+                        Inventory inventoryWindow = new Inventory();
+                        inventoryWindow.setVisible(true);
                     }
                 }
             });
