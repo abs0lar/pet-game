@@ -8,6 +8,7 @@
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import java.io.*;
 
 public class RevivePet extends JFrame
 {
@@ -122,6 +123,53 @@ public class RevivePet extends JFrame
 
             /// --- BUTTON ACTIONS ---
         
+
+        //save1 button
+        save1.addActionListener(e -> {
+
+            //call the csv file checker function to see the pet health
+            if(checkCSVFile("src/csvFiles/stats1.csv") == 0)
+            {
+
+            } 
+            else
+            {
+
+            }
+
+        });
+
+        //save2 button
+        save2.addActionListener(e -> {
+
+            //call the csv file checker function to see the pet health
+            if(checkCSVFile("src/csvFiles/stats2.csv") == 0)
+            {
+
+            } 
+            else
+            {
+
+            }
+
+        });
+
+
+        //save3 button
+        save3.addActionListener(e -> {
+
+            //call the csv file checker function to see the pet health
+            if(checkCSVFile("src/csvFiles/stats1.csv") == 0)
+            {
+
+            } 
+            else
+            {
+
+            }
+
+        });
+
         //back button logic
         backButton.addActionListener(e -> {
 
@@ -141,6 +189,21 @@ public class RevivePet extends JFrame
         this.add(parentalControlsPanel);
         this.setVisible(true);
 
+    }
+
+    /**
+     * 
+     * @return the health of the pet from the corrspoding csv file
+     * 
+     * @param file the csv file name in type string
+     * 
+     */
+    private int checkCSVFile(String file)
+    {
+
+
+
+        return 0;
     }
 
     /**
