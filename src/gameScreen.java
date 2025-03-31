@@ -126,7 +126,7 @@ public class gameScreen extends JFrame {
         myPet.setSprite(petStats.get("petImage"));
         myPet.setType(Integer.parseInt(petStats.get("petType")));
         myPet.setScore(Integer.parseInt(petStats.get("gameScore")));
-        myPet.setSpecialStat(Integer.parseInt(petStats.get("petSpecialStat")))
+        myPet.setSpecialStat(Integer.parseInt(petStats.get("petSpecialStat")));
 
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -360,42 +360,42 @@ public class gameScreen extends JFrame {
                 // every second the checks are made
                 if (myPet.getFullness() < 25) {
                     hungerBar.setForeground(Color.RED);
-                    hungerBar.setBackground(Color.WHITE);                
-                }else{
+                    hungerBar.setBackground(Color.WHITE);
+                } else {
                     hungerBar.setForeground(Color.PINK);
-                    hungerBar.setBackground(Color.WHITE); 
+                    hungerBar.setBackground(Color.WHITE);
                 }
 
                 if (myPet.getHealth() < 25) {
                     healthBar.setForeground(Color.RED);
-                    healthBar.setBackground(Color.WHITE);                
-                }else{
+                    healthBar.setBackground(Color.WHITE);
+                } else {
                     healthBar.setForeground(Color.GREEN);
-                    healthBar.setBackground(Color.WHITE); 
+                    healthBar.setBackground(Color.WHITE);
                 }
-                
+
                 if (myPet.getHappiness() < 25) {
                     happinessBar.setForeground(Color.RED);
-                    happinessBar.setBackground(Color.WHITE);                
-                }else{
+                    happinessBar.setBackground(Color.WHITE);
+                } else {
                     happinessBar.setForeground(Color.YELLOW);
-                    happinessBar.setBackground(Color.WHITE); 
+                    happinessBar.setBackground(Color.WHITE);
                 }
 
                 if (myPet.getSleep() < 25) {
                     sleepBar.setForeground(Color.RED);
-                    sleepBar.setBackground(Color.WHITE);                
-                }else{
+                    sleepBar.setBackground(Color.WHITE);
+                } else {
                     sleepBar.setForeground(Color.BLUE);
-                    sleepBar.setBackground(Color.WHITE); 
+                    sleepBar.setBackground(Color.WHITE);
                 }
 
                 if (myPet.getSpecialStat() < 25) {
                     specialBar.setForeground(Color.RED);
-                    specialBar.setBackground(Color.WHITE);                
-                }else{
+                    specialBar.setBackground(Color.WHITE);
+                } else {
                     specialBar.setForeground(Color.ORANGE);
-                    specialBar.setBackground(Color.WHITE); 
+                    specialBar.setBackground(Color.WHITE);
                 }
             }
         });
