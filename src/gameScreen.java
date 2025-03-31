@@ -3,8 +3,6 @@ import java.awt.*;
 import java.util.HashMap;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Arrays;
-
 
 /**
  * @author Gabriel Rovis-Palmer
@@ -46,7 +44,6 @@ public class gameScreen extends JFrame {
         this.setLocationRelativeTo(null);
         this.setResizable(false);
 
-
         this.saveFileName = saveFileName;
 
         this.redPetNormal = changeIconSize(
@@ -82,7 +79,7 @@ public class gameScreen extends JFrame {
         this.pinkPetDead = changeIconSize(new ImageIcon(getClass().getResource("/images/petIcons/pet2/dead_Pink.png")),
                 150, 150);
 
-        HashMap<String, Object> petStats;
+        HashMap<String, String> petStats;
 
         this.background = new ImageIcon(getClass().getResource("/images/bkg.png"));
 
@@ -98,43 +95,37 @@ public class gameScreen extends JFrame {
                 break;
 
         }
-        Integer petType = (Integer) petStats.get("petType");
+        int petType = Integer.parseInt(petStats.get("petType"));
 
         Pet myPet;
-        if (petType.equals(1)) {
-            myPet = new Pet1((String) petStats.get("petName"), (String) petStats.get("petImage"),
-                    (Integer) petStats.get("petHealth"), (Integer) petStats.get("petSleep"),
-                    (Integer) petStats.get("petFullness"), (Integer) petStats.get("petHappiness"),
-                    (Integer) petStats.get("petSpecialStat"), (Integer) petStats.get("petType"),
-                    (Integer) petStats.get("gameScore"), (String[]) petStats.get("petGifts"),
-                    (String[]) petStats.get("petMeds"), (String[]) petStats.get("petFoods"));
-        } else if (petType.equals(2)) {
-            myPet = new Pet2((String) petStats.get("petName"), (String) petStats.get("petImage"),
-                    (Integer) petStats.get("petHealth"), (Integer) petStats.get("petSleep"),
-                    (Integer) petStats.get("petFullness"), (Integer) petStats.get("petHappiness"),
-                    (Integer) petStats.get("petSpecialStat"), (Integer) petStats.get("petType"),
-                    (Integer) petStats.get("gameScore"), (String[]) petStats.get("petGifts"),
-                    (String[]) petStats.get("petMeds"), (String[]) petStats.get("petFoods"));
+        if (petType == 1) {
+            myPet = new Pet1(petStats.get("petName"), petStats.get("petImage"),
+                    Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")),
+                    Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")),
+                    Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")),
+                    Integer.parseInt(petStats.get("gameScore")));
+        } else if (petType == 2) {
+            myPet = new Pet2(petStats.get("petName"), petStats.get("petImage"),
+                    Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")),
+                    Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")),
+                    Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")),
+                    Integer.parseInt(petStats.get("gameScore")));
         } else {
-            myPet = new Pet3((String) petStats.get("petName"), (String) petStats.get("petImage"),
-                    (Integer) petStats.get("petHealth"), (Integer) petStats.get("petSleep"),
-                    (Integer) petStats.get("petFullness"), (Integer) petStats.get("petHappiness"),
-                    (Integer) petStats.get("petSpecialStat"), (Integer) petStats.get("petType"),
-                    (Integer) petStats.get("gameScore"), (String[]) petStats.get("petGifts"),
-                    (String[]) petStats.get("petMeds"), (String[]) petStats.get("petFoods"));
+            myPet = new Pet3(petStats.get("petName"), petStats.get("petImage"),
+                    Integer.parseInt(petStats.get("petHealth")), Integer.parseInt(petStats.get("petSleep")),
+                    Integer.parseInt(petStats.get("petFullness")), Integer.parseInt(petStats.get("petHappiness")),
+                    Integer.parseInt(petStats.get("petSpecialStat")), Integer.parseInt(petStats.get("petType")),
+                    Integer.parseInt(petStats.get("gameScore")));
         }
 
-        myPet.setFullness((int) petStats.get("petFullness"));
-        myPet.setHappiness((int) petStats.get("petHappiness"));
-        myPet.setHealth((int) petStats.get("petHealth"));
-        myPet.setSleep((int) petStats.get("petSleep"));
-        myPet.setName((String) petStats.get("petName"));
-        myPet.setSprite((String) petStats.get("petImage"));
-        myPet.setType((int) petStats.get("petType"));
-        myPet.setScore((int) petStats.get("gameScore"));
-        myPet.setGiftsArray((String[]) petStats.get("petGifts"));
-        myPet.setMedsArray((String[]) petStats.get("petMeds"));
-        myPet.setFoodsArray((String[]) petStats.get("petFoods"));
+        myPet.setFullness(Integer.parseInt(petStats.get("petFullness")));
+        myPet.setHappiness(Integer.parseInt(petStats.get("petHappiness")));
+        myPet.setHealth(Integer.parseInt(petStats.get("petHealth")));
+        myPet.setSleep(Integer.parseInt(petStats.get("petSleep")));
+        myPet.setName(petStats.get("petName"));
+        myPet.setSprite(petStats.get("petImage"));
+        myPet.setType(Integer.parseInt(petStats.get("petType")));
+        myPet.setScore(Integer.parseInt(petStats.get("gameScore")));
 
         JFrame frame = new JFrame("PixelPals");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -252,8 +243,8 @@ public class gameScreen extends JFrame {
         });
 
         // action buttons
-        String[] actions = { "Feed Pet", "Give Gift", "Put Pet to Sleep","Take to the Vet", "Play", "Exercise" , "Open Inventory"};
-        int yPos = 400;
+        String[] actions = { "Feed Pet", "Give Gift", "Put Pet to Sleep", "Take to the Vet", "Play", "Exercise" };
+        int yPos = 300;
         for (String action : actions) {
             JButton button = new JButton(action);
             button.setBounds(30, yPos, 400, 80);
@@ -264,13 +255,19 @@ public class gameScreen extends JFrame {
             button.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     // depending on the action/name of the button it will execute that block of code
+                    // feed pet logic
                     if (action.equals("Feed Pet")) {
-                        System.out.println("Feeding the pet...");
+                        System.out.println("Opening Inventory to feed pet..");
+                        Inventory inventoryWindow = new Inventory(myPet, "Food");
+                        inventoryWindow.setVisible(true);
 
+                        // give gift logic
                     } else if (action.equals("Give Gift")) {
+                        System.out.println("Opening Inventory to give gift..");
+                        Inventory inventoryWindow = new Inventory(myPet, "Gift");
+                        inventoryWindow.setVisible(true);
 
-                        System.out.println("Giving a gift...");
-
+                        // putting pet to sleep logic
                     } else if (action.equals("Put Pet to Sleep")) {
                         // sleep only if we can
                         if (myPet.isDead()) {
@@ -297,8 +294,15 @@ public class gameScreen extends JFrame {
                 myPet.setFullness(Math.max(0, myPet.getFullness() - 5));
                 myPet.setSleep(Math.max(0, myPet.getSleep() - 3));
                 myPet.setHappiness(Math.max(0, myPet.getHappiness() - 2));
+            }
+        });
+        petStatDecay.start(); // start stat decay
 
-                // update the bars and the state of the pet
+        // adding update state so the pet's state is always accurate as well as its UI bars 
+        Timer updateState = new Timer(1000, new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // update the bars and the state of the pet every second to make sure it is
+                // updated
                 hungerBar.setValue(myPet.getFullness());
                 sleepBar.setValue(myPet.getSleep());
                 happinessBar.setValue(myPet.getHappiness());
@@ -309,10 +313,61 @@ public class gameScreen extends JFrame {
                     sleepTimer.start();
                 }
 
+                if (myPet.isDead()) {
+                    System.out.println("Pet is dead");
+                    // logic for dead pet
+                }
+
                 // logic for notifying user WHEN STAT DROPS BELOW 25%
             }
         });
-        petStatDecay.start(); // start stat decay
+        updateState.start(); // start checking for state of pet
+
+        Timer pet25Checker = new Timer(1000, new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // every second the checks are made
+                if (myPet.getFullness() < 25) {
+                    hungerBar.setForeground(Color.RED);
+                    hungerBar.setBackground(Color.WHITE);                
+                }else{
+                    hungerBar.setForeground(Color.PINK);
+                    hungerBar.setBackground(Color.WHITE); 
+                }
+
+                if (myPet.getHealth() < 25) {
+                    healthBar.setForeground(Color.RED);
+                    healthBar.setBackground(Color.WHITE);                
+                }else{
+                    healthBar.setForeground(Color.GREEN);
+                    healthBar.setBackground(Color.WHITE); 
+                }
+                
+                if (myPet.getHappiness() < 25) {
+                    happinessBar.setForeground(Color.RED);
+                    happinessBar.setBackground(Color.WHITE);                
+                }else{
+                    happinessBar.setForeground(Color.YELLOW);
+                    happinessBar.setBackground(Color.WHITE); 
+                }
+
+                if (myPet.getSleep() < 25) {
+                    sleepBar.setForeground(Color.RED);
+                    sleepBar.setBackground(Color.WHITE);                
+                }else{
+                    sleepBar.setForeground(Color.BLUE);
+                    sleepBar.setBackground(Color.WHITE); 
+                }
+
+                if (myPet.getSpecialStat() < 25) {
+                    specialBar.setForeground(Color.RED);
+                    specialBar.setBackground(Color.WHITE);                
+                }else{
+                    specialBar.setForeground(Color.ORANGE);
+                    specialBar.setBackground(Color.WHITE); 
+                }
+            }
+        });
+        pet25Checker.start(); // start checker
 
         JButton returnButton = new JButton("Return to Main Menu");
         returnButton.setBounds(880, 720, 300, 60);
