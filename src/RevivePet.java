@@ -9,6 +9,8 @@ import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.io.*;
+import java.util.List;
+import java.util.ArrayList;
 
 public class RevivePet extends JFrame
 {
@@ -131,6 +133,15 @@ public class RevivePet extends JFrame
             if(checkCSVFile("src/csvFiles/stats1.csv") == 0)
             {
                 System.out.println("PET IS DEAD");
+
+                //call update csv function to update health 
+                updateCSV("src/csvFiles/stats1.csv");
+
+                //make a new instance of pet revived screen class
+                new petRevivedScreen();
+
+                dispose();
+                System.out.println("switching to pet revived screen");
             } 
             //if -1 is returned, csv file is empty
             else if(checkCSVFile("src/csvFiles/stats1.csv") == -1)
@@ -164,6 +175,15 @@ public class RevivePet extends JFrame
             if(checkCSVFile("src/csvFiles/stats2.csv") == 0)
             {
                 System.out.println("PET IS DEAD");
+
+                //call update csv function to update health 
+                updateCSV("src/csvFiles/stats2.csv");
+
+                //make a new instance of pet revived screen class
+                new petRevivedScreen();
+
+                dispose();
+                System.out.println("switching to pet revived screen");
             } 
             //if -1 is returned, csv file is empty
             else if(checkCSVFile("src/csvFiles/stats2.csv") == -1)
@@ -198,6 +218,15 @@ public class RevivePet extends JFrame
             if(checkCSVFile("src/csvFiles/stats3.csv") == 0)
             {
                 System.out.println("PET IS DEAD");
+
+                //call update csv function to update health 
+                updateCSV("src/csvFiles/stats3.csv");
+
+                //make a new instance of pet revived screen class
+                new petRevivedScreen();
+
+                dispose();
+                System.out.println("switching to pet revived screen");
             } 
             //if -1 is returned, csv file is empty
             else if(checkCSVFile("src/csvFiles/stats3.csv") == -1)
@@ -284,10 +313,10 @@ public class RevivePet extends JFrame
             currentLine = br.readLine();
 
             //parse csv line
-            String[] fields = currentLine.split(seperator);
+            String[] arr = currentLine.split(seperator);
             
             //get the 5th column since thats where the pet health is
-            petHealth = Integer.parseInt(fields[5]);
+            petHealth = Integer.parseInt(arr[5]);
             
             //if the pet health is not 0, return 2
             if(petHealth != 0)
@@ -322,6 +351,88 @@ public class RevivePet extends JFrame
 
 
         return 0;
+    }
+
+    /**
+     * this method will update the health value in the csv save file to revive the pet
+     * 
+     * @param file the path to the csv file as a string
+     */
+    private void updateCSV(String file)
+    {
+
+        String currentLine;
+        String seperator = ",";
+        String skipHeader;
+        String newStatsLine;
+
+        //open up the csv file using buffered reader
+        BufferedReader br = null;
+        BufferedWriter bw = null;
+
+        // Read the CSV file
+        try 
+        {
+
+            br = new BufferedReader(new FileReader(file));
+
+            //skip first line
+            skipHeader = br.readLine();
+
+            //get the current line
+            currentLine = br.readLine();
+
+            // Split the line into fields using the delimiter
+            String[] arr = currentLine.split(seperator);
+
+            //get the 5th column since thats where the pet health is
+            int petHealth = Integer.parseInt(arr[5]);
+
+            // If petHealth is 0, update it to 100
+            if (petHealth == 0)
+            {
+                arr[5] = "100";
+            }
+
+            //make a new line with the updated health
+            newStatsLine = String.join(seperator, arr);
+    
+            //updat the csv file by writing back
+            try
+            {
+                bw = new BufferedWriter(new FileWriter(file));
+
+                bw.write(skipHeader);
+                bw.newLine();
+                bw.write(newStatsLine);
+
+                bw.close();
+            }
+            catch (IOException e) 
+            {
+                e.printStackTrace();
+            }
+
+        } catch (IOException e) 
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+
+            if (br != null) 
+            {
+                try 
+                {
+                    br.close();
+                } catch (IOException e) 
+                {
+                    e.printStackTrace();
+                }
+            }
+
+        }
+
     }
 
     /**
