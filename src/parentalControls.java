@@ -165,6 +165,18 @@ public class parentalControls extends JFrame
 
         });
 
+        //reset stats button
+        resetStatsButton.addActionListener(e -> {
+
+            //make a new instance of the reset stats screen class
+            new ResetStatsScreen();
+
+            //close the parental controls
+            dispose();
+            System.out.println("switching to reset stats screen");
+
+        });
+
 
         // add all attributes to the main panel
         parentalControlsPanel.add(this.rectangleLabel, BorderLayout.CENTER);
