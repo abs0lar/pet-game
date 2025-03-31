@@ -51,9 +51,9 @@ public class MainMenu extends JFrame {
         this.setSize(1200, 900);
         this.setLocationRelativeTo(null);
         this.setResizable(false);
-        this.setTitle("PixelPal - Main Menu");
+        
 
-        /// --- Load Images ---
+            /// --- Load Images ---
 
         this.rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
         this.welcomeText = new ImageIcon(getClass().getResource("/images/balsamiqAssets/welcomeText.png"));
@@ -117,39 +117,39 @@ public class MainMenu extends JFrame {
         redPetLabel.setBorder(new EmptyBorder(60, 0, 0, 0));
         pinkPetLabel.setBorder(new EmptyBorder(0, 0, 50, 900));
 
-        /// --- TOP PANEL ---
+            /// --- TOP PANEL ---
 
-        // make a seperate top panel for the text and 2 pet icons
+        //make a seperate top panel for the text and 2 pet icons
         JPanel panelForTop = new JPanel();
         panelForTop.setOpaque(false); // make it transperent
         FlowLayout topLayout = new FlowLayout(FlowLayout.CENTER, 20, 0);
         panelForTop.setLayout(topLayout);
 
-        // add to sperate top panel
+        //add to sperate top panel
         panelForTop.add(bluePetLabel);
         panelForTop.add(welcomeTextLabel);
         panelForTop.add(redPetLabel);
 
-        // add to panel
+        //add to panel
         mainMenuPanel.add(rectangleLabel, BorderLayout.CENTER);
 
-        /// --- BUTTONS PANEL ---
+            /// --- BUTTONS PANEL ---
 
         JPanel centerdPanelForButtons = new JPanel();
         centerdPanelForButtons.setOpaque(false);
-        // make a new box layout for the buttons
+        //make a new box layout for the buttons
         BoxLayout centeredButtonLayout = new BoxLayout(centerdPanelForButtons, BoxLayout.Y_AXIS);
         centerdPanelForButtons.setLayout(centeredButtonLayout);
 
         this.newGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        // newGameButton.setBorder(new EmptyBorder(20,0,0,0)); //move the new game
-        // button a bit away from title
+        //newGameButton.setBorder(new EmptyBorder(20,0,0,0)); //move the new game
+        //button a bit away from title
         this.loadGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         this.tutorialButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         this.pcButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         this.exitGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        // add the buttons to the panel
+        //add the buttons to the panel
         centerdPanelForButtons.add(newGameButton);
         centerdPanelForButtons.add(spacingForButtons());
         centerdPanelForButtons.add(loadGameButton);
@@ -160,32 +160,32 @@ public class MainMenu extends JFrame {
         centerdPanelForButtons.add(spacingForButtons());
         centerdPanelForButtons.add(exitGameButton);
 
-        // add to the rectangle asset
+        //add to the rectangle asset
         rectangleLabel.add(panelForTop, BorderLayout.NORTH);
         rectangleLabel.add(pinkPetLabel, BorderLayout.SOUTH);
         rectangleLabel.add(centerdPanelForButtons, BorderLayout.CENTER);
 
-        /// --- BUTTON ACTIONS ---
+            /// --- BUTTON ACTIONS ---
 
-        // exit button
+        //exit button
         exitGameButton.addActionListener(e -> {
 
-            // code here for saving the file or anything else before the game exits
+            //code here for saving the file or anything else before the game exits
 
             System.out.println("exiting game");
             System.exit(0);
 
         });
 
-        // parental controls button
+        //parental controls button
         pcButton.addActionListener(e -> {
-            // make user input password whenever clicked
+            //make user input password whenever clicked
             String presetPassword = "1234"; // hardcode password as 1234
             String enteredPassword = JOptionPane.showInputDialog(null, "Enter Password:", "Set Restrictions",
                     JOptionPane.PLAIN_MESSAGE);
 
-            // if entered password does not equal preset password then show error message,
-            // if it is correct open parental controls
+            //if entered password does not equal preset password then show error message,
+            //if it is correct open parental controls
             if (enteredPassword != null && enteredPassword.equals(presetPassword)) {
                 System.out.println("switching to parental controls");
                 new parentalControls();
@@ -195,17 +195,17 @@ public class MainMenu extends JFrame {
             }
         });
 
-        // new game button
+        //new game button
         newGameButton.addActionListener(e -> {
-            // get current time and compare with restriction time to see if they are able to
-            // play
+            //get current time and compare with restriction time to see if they are able to
+            //play
             LocalTime currentTime = LocalTime.now();
             LocalTime restrictedStartTime = restrictions.getStartTime();
             LocalTime restrictedEndTime = restrictions.getEndTime();
             boolean isRestricted = restrictions.isEnabled();
 
-            // if it's during the restricted time and restriction is enabled then show
-            // message saying it is disabled
+            //if it's during the restricted time and restriction is enabled then show
+            //message saying it is disabled
             if (isRestricted && (currentTime.isAfter(restrictedStartTime) && currentTime.isBefore(restrictedEndTime))) {
                 JOptionPane.showMessageDialog(null, "Game access is restricted at this time!", "Access Denied",
                         JOptionPane.ERROR_MESSAGE);
@@ -218,29 +218,29 @@ public class MainMenu extends JFrame {
 
         });
 
-        // load game button
+        //load game button
         loadGameButton.addActionListener(e -> {
-            // get current time and compare with restriction time to see if they are able to
-            // play
+            //get current time and compare with restriction time to see if they are able to
+            //play
             LocalTime currentTime = LocalTime.now();
             LocalTime restrictedStartTime = restrictions.getStartTime();
             LocalTime restrictedEndTime = restrictions.getEndTime();
             boolean isRestricted = restrictions.isEnabled();
 
-            // if it's during the restricted time and restriction is enabled then show
-            // message saying it is disabled
+            //if it's during the restricted time and restriction is enabled then show
+            //message saying it is disabled
             if (isRestricted && (currentTime.isAfter(restrictedStartTime) && currentTime.isBefore(restrictedEndTime))) {
                 JOptionPane.showMessageDialog(null, "Game access is restricted at this time!", "Access Denied",
                         JOptionPane.ERROR_MESSAGE);
             } else {
-                // if it is not during restricted time open menu normally
+                //if it is not during restricted time open menu normally
                 new loadGameMenu();
                 dispose();
                 System.out.println("Switching to load game");
             }
         });
 
-        // tutorial button
+        //tutorial button
         tutorialButton.addActionListener(e -> {
 
             // make a new instance of the parental controls class
@@ -252,7 +252,7 @@ public class MainMenu extends JFrame {
 
         });
 
-        // add panel to frame
+        //add panel to frame
         this.add(mainMenuPanel);
 
         this.setVisible(true);
@@ -266,7 +266,7 @@ public class MainMenu extends JFrame {
      */
     private Component spacingForButtons() {
 
-        Component verticalSpacing = Box.createVerticalStrut(20);
+        Component verticalSpacing = Box.createVerticalStrut(10);
 
         return verticalSpacing;
     }
