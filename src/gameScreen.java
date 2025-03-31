@@ -231,7 +231,7 @@ public class gameScreen extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 // increase sleep overtime
                 if (myPet.getSleep() < myPet.getMaxSleep()) {
-                    myPet.setSleep(Math.min(100, myPet.getSleep() + 5));
+                    myPet.setSleep(Math.min(100, myPet.getSleep() + 1));
                     // update sleep bar and image
                     sleepBar.setValue(myPet.getSleep());
                 } else {
@@ -313,12 +313,21 @@ public class gameScreen extends JFrame {
                     }
                 }
             });
+
+            // after adding functionality to action buttons add key shortcuts
+            String key = getKeyForAction(action);
+            button.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(key), action + "Action");
+            button.getActionMap().put(action + "Action", new AbstractAction() {
+                public void actionPerformed(ActionEvent e) {
+                    button.doClick();
+                }
+            });
             mainPanel.add(button);
             yPos += 70;
         }
 
         // adding stat decay logic so pet loses stats overtime
-        Timer petStatDecay = new Timer(30000, new ActionListener() {
+        Timer petStatDecay = new Timer(20000, new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 // every 60 seconds the pet will lose these stats
                 myPet.setFullness(Math.max(0, myPet.getFullness() - 5));
@@ -458,6 +467,28 @@ public class gameScreen extends JFrame {
             // Normal state
             petSpriteLabel.setIcon(myPet.getType() == 1 ? redPetNormal
                     : (myPet.getType() == 2 ? bluePetNormal : pinkPetNormal));
+        }
+    }
+
+    // logic for adding key shortcut functionality depending on button command
+    private String getKeyForAction(String action) {
+        switch (action) {
+            case "Feed Pet":
+                return "F";
+            case "Give Gift":
+                return "G";
+            case "Put Pet to Sleep":
+                return "S";
+            case "Take to the Vet":
+                return "V";
+            case "Play":
+                return "P";
+            case "Exercise":
+                return "E";
+            case "Increase Special Attribute":
+                return "I";
+            default:
+                return "";
         }
     }
 
