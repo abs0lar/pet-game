@@ -34,6 +34,9 @@ public abstract class Pet {
     //abstract methods that all pets will have
     public abstract void feed(String food);
     public abstract void giveGift(String gift); 
+    public abstract void visitVet();
+    public abstract void play();
+    public abstract void exercise();
 
     /**
      * Constructor to initialize a pet with a name and maximum stats.

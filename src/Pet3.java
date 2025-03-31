@@ -28,6 +28,7 @@ public class Pet3 extends Pet {
             int maxSpecialStat, int type, int score) {
         // constructor for pet 3 based on its attributes
         super(name, imgName, 130, 80, 70, 100, 100, 3, 0);
+        this.items = new Items();
     }
 
     /**
