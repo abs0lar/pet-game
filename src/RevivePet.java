@@ -15,12 +15,18 @@ public class RevivePet extends JFrame
     //Instance Variables
     private ImageIcon rectangleIcon;
     private ImageIcon backIcon;
-    private ImageIcon petRevivedText;
+    private ImageIcon selectSaveText;
+    private ImageIcon save1Image;
+    private ImageIcon save2Image;
+    private ImageIcon save3Image;
 
     private JLabel rectangleLabel;
-    private JLabel petRevivedLabel;
+    private JLabel selectSaveLabel;
 
     private JButton backButton;
+    private JButton save1;
+    private JButton save2;
+    private JButton save3;
 
 
 
@@ -39,12 +45,18 @@ public class RevivePet extends JFrame
                     
         this.rectangleIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/defaultRectangle.png"));
         this.backIcon = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/backButton.png"));
-        this.petRevivedText = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/petRevivedText.png"));
+        this.selectSaveText = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/selectSaveText.png"));
+        this.save1Image = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/save1.png"));
+        this.save2Image = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/save2.png"));
+        this.save3Image = new ImageIcon(getClass().getResource("/images/balsamiqAssets/parentalControlAssets/save3.png"));
 
-        this.petRevivedLabel = new JLabel(this.petRevivedText);
+        this.selectSaveLabel = new JLabel(this.selectSaveText);
         this.rectangleLabel = new JLabel(this.rectangleIcon);
 
         this.backButton = new JButton(this.backIcon);
+        this.save1 = new JButton(save1Image);
+        this.save2 = new JButton(save2Image);
+        this.save3 = new JButton(save3Image);
 
         
             /// --- MAIN PANEL ---
@@ -63,10 +75,10 @@ public class RevivePet extends JFrame
         //make a new layout (we well add components to the rectangle label)
         this.rectangleLabel.setLayout(new BorderLayout());
 
-        this.petRevivedLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        this.selectSaveLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         //add a border to the label so it fits inside the rectangle
-        this.petRevivedLabel.setBorder(new EmptyBorder(60, 0, 0, 530));
+        this.selectSaveLabel.setBorder(new EmptyBorder(60, 0, 0, 0));
 
             /// --- TOP PANEL ---
 
@@ -78,7 +90,7 @@ public class RevivePet extends JFrame
         FlowLayout topLayout = new FlowLayout(FlowLayout.CENTER, 20, 0);
         panelForTop.setLayout(topLayout);
 
-        panelForTop.add(this.petRevivedLabel);
+        panelForTop.add(this.selectSaveLabel);
         
         //add it to the rectangle label
         this.rectangleLabel.add(panelForTop, BorderLayout.NORTH);
@@ -96,12 +108,19 @@ public class RevivePet extends JFrame
         //move the panel so it fits within the rectangle
         panelForButtons.setBorder(BorderFactory.createEmptyBorder(50, 100, 0, 0));
 
+        panelForButtons.add(this.save1);
+        panelForButtons.add(spacingForButtons());
+        panelForButtons.add(this.save2);
+        panelForButtons.add(spacingForButtons());
+        panelForButtons.add(this.save3);
+        panelForButtons.add(spacingForButtons()); 
         panelForButtons.add(this.backButton);
+
 
         //add button panel to rectangle label
         this.rectangleLabel.add(panelForButtons, BorderLayout.CENTER);
 
-                    /// --- BUTTON ACTIONS ---
+            /// --- BUTTON ACTIONS ---
         
         //back button logic
         backButton.addActionListener(e -> {
@@ -123,5 +142,19 @@ public class RevivePet extends JFrame
         this.setVisible(true);
 
     }
+
+    /**
+     * this function returns a value for the button spacing
+     * 
+     * @return spacing value
+     */
+    private Component spacingForButtons()
+    {
+
+        Component verticalSpacing = Box.createVerticalStrut(20);
+
+        return verticalSpacing;
+    }
+
 
 }
