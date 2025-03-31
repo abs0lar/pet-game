@@ -259,12 +259,14 @@ public class gameScreen extends JFrame {
                     // depending on the action/name of the button it will execute that block of code
                     // feed pet logic
                     if (action.equals("Feed Pet")) {
+                        myPet.setScore(myPet.getScore()+1);
                         System.out.println("Opening Inventory to feed pet..");
                         Inventory inventoryWindow = new Inventory(myPet, "Food");
                         inventoryWindow.setVisible(true);
 
                         // give gift logic
                     } else if (action.equals("Give Gift")) {
+                        myPet.setScore(myPet.getScore()+1);
                         System.out.println("Opening Inventory to give gift..");
                         Inventory inventoryWindow = new Inventory(myPet, "Gift");
                         inventoryWindow.setVisible(true);
@@ -277,6 +279,7 @@ public class gameScreen extends JFrame {
                         } else if (myPet.isAngry()) {
                             System.out.println("The pet is too angry to sleep!");
                         } else {
+                            myPet.setScore(myPet.getScore()+1);
                             System.out.println("Pet going to sleep");
                             myPet.setSleeping(true);
                             updatePetImage(myPet);
@@ -285,19 +288,23 @@ public class gameScreen extends JFrame {
 
                         // Take to the vet logic
                     } else if (action.equals("Take to the Vet")) {
+                        myPet.setScore(myPet.getScore()+1);
                         myPet.visitVet();
 
                         // play logic
                     } else if (action.equals("Play")) {
+                        myPet.setScore(myPet.getScore()+1);
                         myPet.play();
 
                         // Exercise logic
                     } else if (action.equals("Exercise")) {
+                        myPet.setScore(myPet.getScore()+1);
                         myPet.exercise();
 
                         // special attribute logic
                     } else if (action.equals("Increase Special Attribute")) {
                         System.out.println("Opening Inventory to increase special attribute..");
+                        myPet.setScore(myPet.getScore()+1);
 
                         // depending on special attribute of the pet we will open that inventory
                         if (myPet instanceof Pet1) {
